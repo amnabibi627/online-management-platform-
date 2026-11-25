@@ -10,7 +10,7 @@ still rely on browser storage.
 - **CEO access**: Supabase Auth login with server-side admin-role verification
 - **Owner accounts**: sign up with a business category, restricted access to that category only
 - **8 industry categories**: Clinic, Academy, Restaurant, General Store, Beauty Salon,
-  Petrol Pump, Medical Store, Laboratory: each with 12 working CRUD modules
+  Petrol Pump, Medical Store, Laboratory: each with 7 essential CRUD modules
 - **Custom categories**: CEO can add new categories with generic modules
 - **Feature modules**: add, edit, delete entries with per-feature validation
 - **Entry count badges** on every feature card

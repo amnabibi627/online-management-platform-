@@ -141,20 +141,7 @@ const categoryRenderList = () => {
       </div>
     ` : ""}
 
-    ${!categoryIsSignedIn() ? `
-      <div class="cat-ws-trial-banner is-guest" style="background:#fff7ed; border:1.5px solid #ff8f04; border-radius:12px; padding:0.85rem 1.15rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-        <div style="display:flex; align-items:center; gap:0.6rem;">
-          <span style="font-size:1.3rem;">&#128274;</span>
-          <div>
-            <strong style="display:block; color:#0f172a; font-size:0.92rem;">Website use karne ke liye Sign Up lazmi hai</strong>
-            <span style="font-size:0.8rem; color:#64748b;">Sign up karte hi aapko 5 din ka Free Trial milega jis mein aap category use kar sakenge.</span>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" data-action-open-trial-signup style="background:#ff8f04; border-color:#ff8f04; color:#fff; font-weight:700; padding:0.5rem 1rem; border-radius:8px; font-size:0.85rem;">
-          Sign Up Free (5 Days Trial) &rarr;
-        </button>
-      </div>
-    ` : (categoryIsSignedIn() && !categoryCanAddData() ? `
+    ${categoryIsSignedIn() && !categoryCanAddData() ? `
       <div class="cat-ws-trial-banner is-expired" style="background:#fef2f2; border:1.5px solid #ef4444; border-radius:12px; padding:0.85rem 1.15rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
         <div style="display:flex; align-items:center; gap:0.6rem;">
           <span style="font-size:1.3rem;">&#9888;&#65039;</span>
@@ -167,7 +154,7 @@ const categoryRenderList = () => {
           Purchase Subscription Plan &rarr;
         </button>
       </div>
-    ` : '')}
+    ` : ''}
 
     <div class="cat-ws-toolbar">
       <div class="cat-ws-search-wrap">

@@ -135,9 +135,9 @@ that references a changed asset, then push.
 | JS partial | `NN-kebab-case.js` | `15-reviews.js` |
 | Shared helper | area prefix + camelCase | `categoryEscape`, `reviewStars` |
 | Data attribute hooks | `data-*`, kebab-case | `data-tool-feature`, `data-ws-undo` |
-| DOM ids | camelCase | `liveAdsGrid`, `catFeatures` |
+| DOM ids | camelCase | `ownerDetails`, `catFeatures` |
 | localStorage key | `oms_`, `bms_` or an existing legacy name | `oms_global_currency` |
-| Supabase table | snake_case, `public.` schema | `business_ad_requests` |
+| Supabase table | snake_case, `public.` schema | `subscription_requests` |
 
 Do **not** rename an existing `id`, `data-*` attribute or storage key unless you
 update every reference in HTML, CSS and JS. Old storage keys are kept on purpose
@@ -165,8 +165,6 @@ Run through this list for every change.
 - [ ] Hero, category cards and category detail panel render.
 - [ ] Owner Account and User Sign Up modals open and close.
 - [ ] Reviews list loads; signed-in posting still validates.
-- [ ] Business registration modal opens and plan selection works.
-- [ ] Business ads section renders for a visitor.
 - [ ] CEO / Super Admin panels are hidden for non-CEO users.
 
 ### Category page

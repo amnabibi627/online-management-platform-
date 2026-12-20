@@ -486,4 +486,19 @@ if (reviewList) {
   });
 }
 
+const toggleReviewsBtn = document.getElementById("toggleReviewsBtn");
+const reviewListEl = document.getElementById("reviewList");
+if (toggleReviewsBtn && reviewListEl) {
+  toggleReviewsBtn.addEventListener("click", () => {
+    const isHidden = reviewListEl.hasAttribute("hidden");
+    if (isHidden) {
+      reviewListEl.removeAttribute("hidden");
+      toggleReviewsBtn.textContent = "Hide Ratings & Comments";
+    } else {
+      reviewListEl.setAttribute("hidden", "");
+      toggleReviewsBtn.textContent = "View Ratings & Comments";
+    }
+  });
+}
+
 renderReviews();

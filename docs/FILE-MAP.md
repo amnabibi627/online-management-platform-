@@ -12,7 +12,7 @@ file. Cross-cutting rules live in [`ARCHITECTURE.md`](ARCHITECTURE.md) and
 
 | File | Purpose |
 |---|---|
-| `index.html` | Home page: hero, 8 category cards, owner/user sign-up, CEO panel, Super Admin, business ads, reviews, footer. Also lists all home CSS/JS in load order. |
+| `index.html` | Home page: hero, 8 category cards, owner/user sign-up, CEO panel, Super Admin, reviews, footer. Also lists all home CSS/JS in load order. |
 | `clinic.html` | Clinic category shell (`data-category="clinic"`). |
 | `academy.html` | Academy category shell. |
 | `restaurant.html` | Restaurant category shell. |
@@ -69,7 +69,7 @@ static fallback copy. A copyable template lives in
 | `03-home-sections.css` | Home sections, industry cards, category detail, owner block, reviews. |
 | `04-modals-and-panels.css` | Owner/user modals, CEO panel, footer, mobile nav, feature panels. |
 | `05-super-admin.css` | CEO Super Admin console. |
-| `06-business-ads.css` | Business registration form and live business ads. |
+| `06-modals-and-forms.css` | Shared modal, form, plan-picker and admin panel header styles. |
 | `07-device-showcase.css` | Accessibility layer, device mockups, hero device image. |
 | `08-subscription-and-account.css` | Subscription modal, global theme rules, profile pill. |
 | `09-saas-and-legal.css` | Account profile modal, SaaS module, payments, legal modal, phone input. |
@@ -108,14 +108,13 @@ static fallback copy. A copyable template lives in
 | `feature-registry.js` | Defines built-in and generic categories, every feature's fields and validation, the Supabase client/config, and shared utilities. Publishes `window.OMS_FEATURE_MODULES`. |
 | `security.js` | Console warning, framing guard, input hardening and other browser-side deterrents. Loaded first on every page. |
 | `ui.js` | Scroll progress bar, back-to-top, CTA wiring and reveal-on-scroll. Loaded last. |
-| `liveads.js` | Public "Running Business Ads" card grid for all visitors, including media and expiry handling. |
 | `signup.js` | Logic for the standalone `signup.html` phone flow. |
 
 ### Home scripts (`assets/js/home/`)
 
 | File | Purpose |
 |---|---|
-| `01-core-utilities.js` | Shared phone/country-code helper. |
+| `01-core-utilities.js` | Shared phone/country-code, currency and date helpers. |
 | `02-supabase-client.js` | Supabase client, cloud user state, legacy auth cleanup. |
 | `03-security.js` | Server-side CEO check and login throttling. |
 | `04-cloud-sync.js` | Automatic cloud sync, restore, avatar copy and session bootstrap. |
@@ -130,8 +129,6 @@ static fallback copy. A copyable template lives in
 | `13-category-admin.js` | Per-category admin console. |
 | `14-avatar-and-portfolio.js` | Owner profile photo upload (local + IndexedDB + cloud) and portfolio viewer. |
 | `15-reviews.js` | Public ratings, comments, CEO replies and moderation. |
-| `16-business-registration.js` | Business ad registration form, plans, media upload and validation. |
-| `17-business-ads.js` | CEO business-ads panel: payment marking, activation, extension, expiry. |
 | `18-init-and-subscriptions.js` | Startup cleanup, cloud restore and subscription purchase modal. |
 | `19-user-profile.js` | Enterprise user profile card and account management. |
 

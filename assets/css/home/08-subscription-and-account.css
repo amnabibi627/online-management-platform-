@@ -205,9 +205,6 @@ body,
 .hero,
 .section,
 .industries,
-.biz-ads,
-.biz-reg,
-.live-ads,
 .portals,
 .owner-details,
 .reviews-section,
@@ -222,16 +219,13 @@ body,
 .owner-profile,
 .reviews-summary,
 .review-form,
-.review-item,
-.ads-combo-live,
-.fiverr-card {
+.review-item {
   background: rgba(255, 143, 4, 0.06) !important;
   border: 1px solid rgba(255, 143, 4, 0.4) !important;
   box-shadow: none !important;
 }
 
-.industry-card:hover,
-.fiverr-card:hover {
+.industry-card:hover {
   background: rgba(255, 143, 4, 0.09) !important;
   border-color: #ff8f04 !important;
   box-shadow: none !important;
@@ -249,9 +243,6 @@ body,
 .reviews-summary,
 .review-form,
 .review-item,
-.ads-combo-live,
-.fiverr-card,
-.live-ads-empty,
 .subscription-modal-box,
 .sub-plan-card,
 .sub-jazzcash-box,
@@ -277,7 +268,6 @@ select {
 }
 
 .industry-card:hover,
-.fiverr-card:hover,
 .portal-card:hover,
 .detail-card:hover,
 .cat-hero-card:hover,
@@ -296,7 +286,6 @@ select {
 }
 
 .hero-glow,
-.reg-cta-glow,
 .cat-hero-card::before,
 .hero-dashboard-card::before {
   display: none !important;
@@ -356,7 +345,6 @@ p,
 .cat-plan p,
 .cat-cta-card p,
 .cat-modal-body p,
-.fiverr-card p,
 .review-item-text,
 .review-item p,
 .review-comment,

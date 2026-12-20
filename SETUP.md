@@ -4,8 +4,8 @@ Online Management Site: `https://onlinemanagement.site`
 
 Static site (HTML / CSS / JS). Cloudflare Pages host. Supabase Auth and
 row-level-secured tables for category accounts, Owner/User accounts and reviews.
-Business-ad requests/listings and explicit cashbook transactions also use
-Supabase. Some presentation settings and local receipts still use `localStorage`.
+Explicit cashbook transactions also use Supabase. Some presentation settings
+still use `localStorage`.
 
 Category-page feature workspaces require an approved, unexpired subscription
 for that specific category. Records are stored in that account's category
@@ -70,12 +70,6 @@ This creates:
   record viewer
 - `public.site_profile`: the owner photo shown to every visitor (anyone can read
   it, only an admin can write it)
-- `public.business_ad_requests`: private registration and payment-review data
-- `public.business_ads`: public, unexpired listings only
-- A private `business-ad-media` Storage bucket with restricted upload policies
-  and size/type validation
-- CEO-only business-ad functions for payment verification, activation, extension,
-  stopping and deletion
 - `public.financial_transactions`: explicit owner cashbook entries, protected
   by per-user and per-category row-level security
 - locks down `public.app_data` so category records also require an active
@@ -103,8 +97,7 @@ requests and reviews.
 **Super Admin → Business Data** shows no tenant records until an account and
 category are selected. The resulting view is read-only. Overview and Reports
 use cross-account cloud totals rather than data stored in the CEO's browser.
-Payments remain manual: check JazzCash before approving subscription requests
-or marking a business-ad payment as received.
+Payments remain manual: check JazzCash before approving subscription requests.
 
 Existing Owner/User accounts created by the old browser-only login need a
 one-time re-registration using the same mobile number and a new password. Their
@@ -274,34 +267,9 @@ the behaviour. See `docs/ARCHITECTURE.md`.
 
 ---
 
-## 4. Owner WhatsApp for ad payments
+## 4. Owner WhatsApp and Cashbook
 
 Owner number: **0304 295 4627** → `https://wa.me/923042954627`
-
-Plans:
-
-| Plan | Days | Price |
-|---|---|---|
-| 15 days | 15 | PKR 2,500 |
-| 30 days | 30 | PKR 5,000 |
-| 1 year | 365 | PKR 60,000 |
-
-Ads stay inactive until the CEO activates them from the CEO panel after the
-payment is received. New registrations are cloud-backed. In the CEO **Business
-Ads** panel, verify the payment in JazzCash, use **Payment Received**, then
-activate the listing. The server rejects activation until payment has been
-marked received. Public listings contain only approved display/contact details;
-private owner and mobile details are not included. Stopping or expiring a
-listing removes it from the public list and media links are only available
-while the listing is active. Registration allows up to 30 JPG/PNG/WebP photos
-(5 MB each) and 5 MP4/WebM videos (25 MB each). A fully populated listing can
-use up to 275 MB; monitor Supabase Storage capacity and billing. Media is
-removed when the CEO deletes the ad request. Previously issued signed links can
-remain usable for up to 15 minutes after an ad is stopped or expires.
-
-Older browser-only requests are imported once when the CEO opens Business Ads.
-They are deliberately imported as pending, regardless of their old status, so
-the CEO must re-check payment before publishing them.
 
 The Owner **Business Admin Panel → Cashbook** stores explicit income and
 expense transactions for the signed-in owner and allowed categories. Settled
@@ -348,11 +316,6 @@ Things that still need a manual action once:
   Client-delivered content cannot be reliably protected from copying.
 - JazzCash payment checks are manual; the website does not connect to or
   automatically verify payments through a payment gateway.
-- Business-ad media is uploaded to a private Supabase Storage bucket. Signed
-  links expire after 15 minutes and are available only to the CEO for review or
-  to the public while the ad is active. A link issued just before an ad stops
-  or expires may continue working until it expires. Files remain stored until
-  the CEO deletes the request.
 - The cashbook tracks explicit cash transactions; it is not double-entry
   accounting or a tax/accounting system. Its totals depend on complete,
   accurate entries, and existing feature records are not backfilled.

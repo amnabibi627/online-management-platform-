@@ -369,8 +369,7 @@
   align-items: stretch;
 }
 
-.sub-reg-actions #subCancelBtn,
-.sub-reg-actions #regReset {
+.sub-reg-actions #subCancelBtn {
   flex: 0 0 auto !important;
   min-width: auto !important;
   padding: 0.85rem 1.3rem !important;
@@ -441,14 +440,13 @@
     padding: 0.85rem 0.6rem !important;
     white-space: nowrap !important;
   }
-  .sub-reg-actions #subCancelBtn,
-  .sub-reg-actions #regReset {
+  .sub-reg-actions #subCancelBtn {
     width: 100% !important;
   }
 }
 
 
-/* Streamlined mini cards for subscription modal & ads (Clean, compact, no clutter) */
+/* Streamlined mini cards for subscription modal (Clean, compact, no clutter) */
 .plan-mini,
 .plan-mini.sub-plan-card {
   text-align: center !important;
@@ -610,17 +608,15 @@
   }
 }
 
-/* Ensure Super Admin, Business Admin, and Ads panels always display on top of CEO modal */
+/* Ensure Super Admin, Business Admin, and Category Admin panels always display on top of CEO modal */
 #adminModal,
 #ownerAdminModal,
-#bizAdsModal,
 #catAdminModal {
   z-index: 3000 !important;
 }
 
 #adminModal .admin-panel,
 #ownerAdminModal .admin-panel,
-#bizAdsModal .admin-panel,
 #catAdminModal .admin-panel {
   max-width: 1060px !important;
   width: min(1060px, 96vw) !important;

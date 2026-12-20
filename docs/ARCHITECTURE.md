@@ -57,7 +57,7 @@ assets/css/home/02-hero.css            hero band and dashboard preview
 assets/css/home/03-home-sections.css   sections, industry cards, reviews
 assets/css/home/04-modals-and-panels.css
 assets/css/home/05-super-admin.css
-assets/css/home/06-business-ads.css
+assets/css/home/06-modals-and-forms.css
 assets/css/home/07-device-showcase.css
 assets/css/home/08-subscription-and-account.css
 assets/css/home/09-saas-and-legal.css
@@ -103,7 +103,6 @@ index.html
   home/04-cloud-sync.js
   ...
   home/19-user-profile.js
-  liveads.js
   ui.js
 
 clinic.html (and the other 7)
@@ -142,7 +141,7 @@ implicitly to the next file.
 ## 4. Home page data flow
 
 `index.html` contains the markup for every panel: header, hero, category cards,
-owner/user modals, CEO panel, Super Admin, business ads, reviews and footer.
+owner/user modals, CEO panel, Super Admin, reviews and footer.
 
 At runtime the home scripts:
 
@@ -153,12 +152,8 @@ At runtime the home scripts:
    `admins` table through RPCs, never by the browser alone.
 4. Write user-owned cloud data to the `app_data` table using
    `user_id + key` rows, and read it back on sign-in.
-5. Render reviews from `site_reviews`, business ads from `business_ad_requests`
-   / `business_ads`, and the public owner photo from `site_profile`.
-
-`assets/js/liveads.js` is separate from `home/17-business-ads.js` on purpose:
-the first renders the public listing grid for every visitor, the second is the
-CEO-only review/activation panel.
+5. Render reviews from `site_reviews` and the public owner photo from
+   `site_profile`.
 
 ---
 
@@ -219,9 +214,8 @@ Main tables:
 | `app_data` | Per-user JSON records, including category workspace data |
 | `financial_transactions` | Explicit cashbook income / expense entries |
 | `site_profile` | Public owner photo |
-| `business_ad_requests`, `business_ads` | Private ad requests and public listings |
 
-All sensitive operations (CEO claim, subscription approval, ad activation,
+All sensitive operations (CEO claim, subscription approval,
 account blocking/deletion, cross-account data reads) are database functions
 that check `public.is_oms_admin()` server-side. The browser never holds a
 service-role key.
@@ -237,7 +231,6 @@ Only these keys are used directly. Anything else belongs to the cloud.
 | `ceoLoggedIn`, `ceoMode` | home CEO scripts | Cached CEO session flag and scope |
 | `ownerAvatar` | home avatar script | Fast local copy of the owner photo |
 | `siteReviews` | home reviews | Legacy / optimistic review cache |
-| `businessRegistrations`, `selectedBizPlan`, `businessAdReceipts` | home registration | Draft ad request, chosen plan, local receipts |
 | `bms_user_trial`, `oms_trial_account` | user/trial scripts | Trial account mirror (both kept for compatibility) |
 | `oms_registered_users` | user auth | Legacy local account list (not proof of identity) |
 | `oms_attempts_<key>` | home security | Login throttling counters |
@@ -276,7 +269,6 @@ site ships them as written.
 | How is a category page assembled? | `assets/js/category/03-page-state.js` and `11-render-list-and-form.js` |
 | How does sign-in work? | `assets/js/home/08-user-auth-modal.js`, `09-ceo-account.js`, `assets/js/category/06-auth-and-paywall.js` |
 | Why can a user see a category? | `supabase/setup.sql` (`oms_can_access_category`, RLS policies) |
-| How is an ad published? | `assets/js/home/17-business-ads.js` + `business_ads` RPCs |
 | What will break if I reorder scripts? | Everything. Read section 3. |
 
 For a per-file description, see [`FILE-MAP.md`](FILE-MAP.md). For edit rules and

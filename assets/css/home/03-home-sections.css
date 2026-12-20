@@ -23,13 +23,6 @@
   display: none !important;
 }
 
-/* Business ads: clean white, framed by a strong navy CTA card */
-.biz-ads {
-  background: #ffffff;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
 /* Owner details: white band */
 .owner-details {
   background: #ffffff;
@@ -68,7 +61,6 @@
 
 .portals .section-head { max-width: 100%; }
 .portals .section-title { white-space: nowrap; }
-.biz-ads .section-head { max-width: 100%; }
 .owner-details .section-head { max-width: 100%; }
 .reviews-section .section-head { max-width: 100%; }
 

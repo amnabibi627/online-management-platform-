@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Online Management Site: All-in-One Global Enterprise Platform</title>
-  <meta name="description" content="Online Management Site is a simple all-in-one business platform. Register your business, run a paid ad and manage businesses worldwide with multi-currency and cloud sync." />
+  <meta name="description" content="Online Management Site is a simple all-in-one business platform. Manage businesses worldwide with multi-currency and cloud sync." />
   <meta name="theme-color" content="#ffffff" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -15,7 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Online Management Site" />
   <meta property="og:title" content="Online Management Site: All-in-One Global Enterprise Platform" />
-  <meta property="og:description" content="Register your business, run a paid ad and manage businesses worldwide with multi-currency and cloud sync." />
+  <meta property="og:description" content="Manage businesses worldwide with multi-currency and cloud sync." />
   <meta property="og:url" content="https://onlinemanagement.site/" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,7 +43,6 @@
         <nav class="main-nav" id="mainNav" aria-label="Main navigation">
           <a href="#top" class="nav-link active">Home</a>
           <a href="#industries" class="nav-link">Categories</a>
-          <a href="#business-registration" class="nav-link">Ads</a>
           <a href="#owner-details" class="nav-link">Owner</a>
           <a href="#reviews" class="nav-link">Feedback</a>
         </nav>
@@ -80,9 +79,6 @@
             <div class="hero-ctas">
               <button type="button" class="btn hero-btn hero-btn-primary-action" id="openPlansHero">
                 <span>Subscription Plans</span>
-              </button>
-              <button type="button" class="btn hero-btn hero-btn-secondary-action" id="openRegFormHero">
-                <span>Ads Registration</span>
               </button>
             </div>
           </div>
@@ -623,221 +619,6 @@
 
 
 
-    <!-- ========== BUSINESS ADS (REGISTER + RUNNING ADS) ========== -->
-    <section class="section biz-ads" id="business-registration">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Running <span class="accent">Ads</span></h2>
-          <p class="section-subtitle">Fill the ad registration form, complete your payment, and your ad will run automatically after owner verification.</p>
-        </div>
-
-        <div class="ads-combo">
-          <!-- Right: running business ads -->
-          <div class="ads-combo-live" id="live-business-ads">
-            <div class="ads-header-row">
-              <div>
-                <h3 class="ads-combo-title">Running <span class="accent">Ads</span></h3>
-                <p class="ads-combo-sub">Active local businesses.</p>
-              </div>
-            </div>
-            <div class="fiverr-ads-grid" id="liveAdsGrid"></div>
-            <p class="live-ads-empty" id="liveAdsEmpty" hidden>No businesses listed yet.</p>
-          </div>
-        </div>
-
-        <!-- Local receipts for cloud-submitted registrations -->
-        <div class="reg-list-wrap" id="regListWrap" hidden>
-          <h3 class="reg-list-title">Registration receipts on this device</h3>
-          <div class="reg-list" id="regList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========== BUSINESS REGISTRATION FORM (modal) ========== -->
-    <div class="reg-modal" id="regModal" aria-hidden="true">
-      <div class="reg-modal-box" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
-        <button class="reg-modal-close" type="button" id="regModalClose" aria-label="Close">&times;</button>
-
-        <div class="reg-modal-head">
-          <h3 class="reg-form-title-modal" id="regModalTitle">Ads Registration</h3>
-          <p class="reg-modal-sub">Choose a duration, select your business category, and connect directly with the owner on WhatsApp to activate your business ad.</p>
-        </div>
-
-        <form class="reg-form" id="regForm" novalidate>
-          <div class="plan-mini-grid" id="planGrid" style="margin-bottom: 0.85rem;">
-            <button type="button" class="plan-mini" data-plan="15days" data-price="2500" data-label="15 Days">
-              <span class="plan-mini-name">15 Days</span>
-              <span class="plan-mini-price"><strong>$ 10 <span style="font-weight: 500; font-size: 0.82rem; opacity: 0.85;">/ 2,500 PKR</span></strong></span>
-            </button>
-            <button type="button" class="plan-mini selected" data-plan="30days" data-price="5000" data-label="30 Days">
-              <span class="plan-mini-name">30 Days</span>
-              <span class="plan-mini-price"><strong>$ 20 <span style="font-weight: 500; font-size: 0.82rem; opacity: 0.85;">/ 5,000 PKR</span></strong></span>
-            </button>
-            <button type="button" class="plan-mini" data-plan="1year" data-price="60000" data-label="1 Year">
-              <span class="plan-mini-name">1 Year</span>
-              <span class="plan-mini-price"><strong>$ 200 <span style="font-weight: 500; font-size: 0.82rem; opacity: 0.85;">/ 60,000 PKR</span></strong></span>
-            </button>
-          </div>
-          <span class="field-error" id="regPlanErr"></span>
-
-          <!-- Row 1: Business Name & Owner Name -->
-          <div class="reg-grid">
-            <div class="field">
-              <label for="regBizName">Business / Company Name</label>
-              <input type="text" id="regBizName" name="regBizName" maxlength="60" />
-              <span class="field-error" id="regBizNameErr"></span>
-            </div>
-            <div class="field">
-              <label for="regOwnerName">Owner / Contact Person</label>
-              <input type="text" id="regOwnerName" name="regOwnerName" maxlength="50" />
-              <span class="field-error" id="regOwnerNameErr"></span>
-            </div>
-          </div>
-
-          <!-- Row 2: Category & Mobile Number -->
-          <div class="reg-grid">
-            <div class="field">
-              <label for="regCategory">Business Category</label>
-              <select id="regCategory" name="regCategory">
-                <option value="">Select a category</option>
-                <option value="Clinic">Clinic &amp; Healthcare</option>
-                <option value="Academy">Academy &amp; Education</option>
-                <option value="Restaurant">Restaurant &amp; Food</option>
-                <option value="General Store">General &amp; Retail Store</option>
-                <option value="Beauty Salon">Beauty Salon &amp; Spa</option>
-                <option value="Petrol Pump">Petrol Pump &amp; Energy</option>
-                <option value="Medical Store">Pharmacy &amp; Medical Store</option>
-                <option value="Laboratory">Laboratory &amp; Diagnostics</option>
-                <option value="Real Estate">Real Estate &amp; Property</option>
-                <option value="Software / IT">Software &amp; Digital Services</option>
-                <option value="Other">Other Business</option>
-              </select>
-              <span class="field-error" id="regCategoryErr"></span>
-            </div>
-
-            <div class="field">
-              <label for="regMobile">Mobile Number</label>
-              <div class="phone-input-group">
-                <select id="regCountryCode" class="phone-country-select" aria-label="Country Code">
-                  <option value="+92" selected>PK (+92)</option>
-                  <option value="+1">US (+1)</option>
-                  <option value="+44">UK (+44)</option>
-                  <option value="+971">UAE (+971)</option>
-                  <option value="+966">SA (+966)</option>
-                  <option value="+91">IN (+91)</option>
-                  <option value="+1">CA (+1)</option>
-                  <option value="+61">AU (+61)</option>
-                  <option value="+49">DE (+49)</option>
-                  <option value="+33">FR (+33)</option>
-                  <option value="+86">CN (+86)</option>
-                  <option value="+90">TR (+90)</option>
-                  <option value="+60">MY (+60)</option>
-                  <option value="+65">SG (+65)</option>
-                  <option value="+974">QA (+974)</option>
-                  <option value="+968">OM (+968)</option>
-                  <option value="+965">KW (+965)</option>
-                  <option value="+973">BH (+973)</option>
-                  <option value="+880">BD (+880)</option>
-                  <option value="+93">AF (+93)</option>
-                  <option value="+20">EG (+20)</option>
-                  <option value="+27">ZA (+27)</option>
-                  <option value="+34">ES (+34)</option>
-                  <option value="+39">IT (+39)</option>
-                  <option value="+81">JP (+81)</option>
-                  <option value="+82">KR (+82)</option>
-                  <option value="+7">RU (+7)</option>
-                  <option value="+55">BR (+55)</option>
-                  <option value="+52">MX (+52)</option>
-                  <option value="+62">ID (+62)</option>
-                  <option value="+63">PH (+63)</option>
-                  <option value="+234">NG (+234)</option>
-                  <option value="+254">KE (+254)</option>
-                </select>
-                <input type="tel" id="regMobile" name="regMobile" maxlength="15" />
-              </div>
-              <span class="field-error" id="regMobileErr"></span>
-            </div>
-          </div>
-
-          <!-- Row 3: City & Location -->
-          <div class="field">
-            <label for="regCity">City &amp; Location</label>
-            <input type="text" id="regCity" name="regCity" maxlength="80" />
-            <span class="field-error" id="regCityErr"></span>
-          </div>
-
-          <!-- Row 4: Ad Description / Offers & Services -->
-          <div class="field">
-            <label for="regAbout">Ad Description / Offers &amp; Services</label>
-            <textarea id="regAbout" name="regAbout" rows="3" maxlength="400"></textarea>
-            <span class="field-error" id="regAboutErr"></span>
-          </div>
-
-          <!-- Media Upload Section (5 Photos + 1 Video) -->
-          <div class="ad-media-section" style="margin-top: 0.9rem; margin-bottom: 0.6rem;">
-            <div class="reg-media-compact">
-              <!-- Photos Box (Max 5) -->
-              <div class="media-box-compact">
-                <div class="media-box-info">
-                  <span class="media-box-icon">📸</span>
-                  <div>
-                    <strong>Business Photos (Max 5)</strong>
-                  </div>
-                </div>
-                <input type="file" id="regPhotos" name="regPhotos" accept="image/jpeg,image/png,image/webp" multiple />
-                <div id="regPhotoPreview" class="media-preview">
-                  <span class="media-empty">No photos selected yet</span>
-                </div>
-              </div>
-
-              <!-- Video Box (Max 1) -->
-              <div class="media-box-compact">
-                <div class="media-box-info">
-                  <span class="media-box-icon">🎥</span>
-                  <div>
-                    <strong>Promotional Video (Max 1)</strong>
-                  </div>
-                </div>
-                <input type="file" id="regVideos" name="regVideos" accept="video/mp4,video/webm" />
-                <div id="regVideoPreview" class="media-preview">
-                  <span class="media-empty">No video selected yet</span>
-                </div>
-              </div>
-            </div>
-            <p id="regMediaNote" class="reg-media-note" style="margin-top:0.35rem; margin-bottom:0; font-size:0.8rem;"></p>
-          </div>
-
-          <!-- Synced hidden fallbacks -->
-          <input type="hidden" id="regEmail" name="regEmail" value="" />
-          <input type="hidden" id="regAddress" name="regAddress" value="" />
-          <input type="hidden" id="regTiming" name="regTiming" value="" />
-          <input type="hidden" id="regWebsite" name="regWebsite" value="" />
-          <input type="hidden" id="regWhatsapp" name="regWhatsapp" />
-          <input type="hidden" id="regWhatsappCountryCode" value="+92" />
-          <span class="field-error" id="regWhatsappErr" style="display: none;"></span>
-          <input type="hidden" id="regFacebook" name="regFacebook" value="" />
-          <span class="field-error" id="regFacebookErr" style="display:none"></span>
-          <input type="hidden" id="regInstagram" name="regInstagram" value="" />
-          <span class="field-error" id="regInstagramErr" style="display:none"></span>
-          <input type="hidden" id="regTiktok" name="regTiktok" value="" />
-          <span class="field-error" id="regTiktokErr" style="display:none"></span>
-          <input type="hidden" id="regTerms" name="regTerms" value="on" checked />
-          <div id="regPlanSummary" style="display:none"></div>
-
-          <div class="reg-actions sub-reg-actions">
-            <button type="submit" class="btn btn-primary btn-lg sub-submit-btn-premium" id="regSubmitBtn">
-              <svg class="sub-btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-              </svg>
-              <span class="sub-btn-text">Submit Form &amp; Contact on WhatsApp</span>
-            </button>
-            <button type="reset" class="btn btn-outline btn-lg" id="regReset">Clear Form</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    
     <!-- ========== SUBSCRIPTION PLANS PURCHASE MODAL ========== -->
     <div class="reg-modal subscription-modal" id="subscriptionModal" aria-hidden="true">
       <div class="reg-modal-box subscription-modal-box" role="dialog" aria-modal="true" aria-labelledby="subModalTitle">
@@ -1829,7 +1610,6 @@
         <div class="ceo-actions">
           <button class="btn btn-outline" id="ceoAdminPanel" type="button">🛡️ Super Admin Panel</button>
           <button class="btn btn-outline" id="ceoOwnerAdminPanel" type="button">🔐 Business Admin Panel</button>
-          <button class="btn btn-outline" id="ceoBizAdsPanel" type="button">📢 Business Ads</button>
         </div>
 
         <button class="btn btn-outline btn-block" id="ceoLogout" type="button">Logout</button>
@@ -1862,11 +1642,6 @@
     <div class="feature-panel admin-panel" id="catAdminPanel" role="dialog" aria-modal="true"></div>
   </div>
 
-  <!-- ========== BUSINESS ADS PANEL (CEO only) ========== -->
-  <div class="feature-modal" id="bizAdsModal" aria-hidden="true">
-    <div class="feature-panel admin-panel" id="bizAdsPanel" role="dialog" aria-modal="true"></div>
-  </div>
-
   <div class="toast" id="toast" role="status"></div>
 
   <!-- Floating WhatsApp Quick-Chat Widget -->
@@ -1896,11 +1671,8 @@
   <script src="assets/js/home/13-category-admin.js?v=20261115Organized"></script>
   <script src="assets/js/home/14-avatar-and-portfolio.js?v=20261115Organized"></script>
   <script src="assets/js/home/15-reviews.js?v=20261115Organized"></script>
-  <script src="assets/js/home/16-business-registration.js?v=20261115Organized"></script>
-  <script src="assets/js/home/17-business-ads.js?v=20261115Organized"></script>
   <script src="assets/js/home/18-init-and-subscriptions.js?v=20261115Organized"></script>
   <script src="assets/js/home/19-user-profile.js?v=20261115Organized"></script>
-  <script src="assets/js/liveads.js?v=20261115Organized"></script>
   <script src="assets/js/ui.js?v=20261115Organized"></script>
 
         <!-- ========== TERMS OF USE & PRIVACY POLICY MODAL ========== -->

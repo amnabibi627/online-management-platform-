@@ -41,8 +41,6 @@
     ".section-head",
     ".trust-inner",
     ".industry-card",
-    ".ads-combo-reg",
-    ".ads-combo-live",
     ".owner-profile",
     ".reviews-summary",
     ".review-form"

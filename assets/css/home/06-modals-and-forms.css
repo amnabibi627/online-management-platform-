@@ -1,0 +1,121 @@
+/* ============================================================
+   Home page - 06-modals-and-forms.css
+   Shared modal, form, plan-picker and admin panel header styles.
+   Loaded in numeric order by the page HTML. Keep that order.
+   ============================================================ */
+
+/* --- Shared modal shell (used by Subscription modal) --- */
+.reg-modal {
+  position: fixed; inset: 0; z-index: 60;
+  display: none; align-items: flex-start; justify-content: center;
+  background: rgba(30, 41, 59, 0.55);
+  padding: 2.5rem 1rem; overflow-y: auto;
+}
+.reg-modal.open { display: flex; }
+.reg-modal-box {
+  position: relative; width: min(780px, 100%);
+  background: var(--card); border-radius: 22px;
+  padding: 2rem 1.9rem 2.2rem;
+  box-shadow: none;
+  animation: modalIn 0.22s ease;
+}
+.reg-modal-close {
+  position: absolute; top: 0.7rem; right: 0.9rem;
+  background: none; border: 0; font-size: 1.7rem; line-height: 1;
+  color: var(--muted); cursor: pointer;
+}
+.reg-modal-close:hover { color: var(--pink); }
+.reg-modal-head { margin-bottom: 1.4rem; padding-right: 2rem; }
+.reg-form-title-modal { font-size: 1.35rem; font-weight: 800; color: var(--ink); margin-bottom: 0.3rem; }
+.reg-modal-sub { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+/* --- Mini plan picker --- */
+.plan-mini-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem;
+}
+.plan-mini {
+  position: relative; cursor: pointer; font-family: inherit; text-align: left;
+  display: flex; flex-direction: column; gap: 0.2rem;
+  background: #ffffff; border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 1rem 0.9rem; transition: all 0.18s;
+}
+.plan-mini:hover { border-color: rgba(0, 0, 0, 0.4); }
+.plan-mini.featured { border-color: var(--pink); }
+.plan-mini.selected {
+  border-color: var(--pink); border-width: 2px; background: #f7f9fc;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.13);
+}
+.plan-mini-name { font-size: 0.86rem; font-weight: 700; color: var(--ink); }
+.plan-mini-price { font-size: 0.78rem; color: var(--muted); }
+.plan-mini-price strong { font-size: 1.15rem; font-weight: 800; color: var(--pink-dark); }
+.plan-mini-note { font-size: 0.72rem; color: var(--muted); }
+.plan-mini-ribbon {
+  position: absolute; top: -9px; right: 0.7rem;
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: #ffffff; font-size: 0.6rem; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.18rem 0.55rem; border-radius: 999px;
+}
+.reg-optional {
+  font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em;
+  text-transform: uppercase; color: var(--muted);
+  background: #f7f9fc; border-radius: 999px; padding: 0.15rem 0.55rem;
+  vertical-align: middle; margin-left: 0.35rem;
+}
+
+/* --- Form shell --- */
+.reg-form {
+  background: transparent; border: 0; border-radius: 0;
+  padding: 0; box-shadow: none;
+}
+.reg-form-title {
+  font-size: 1rem; font-weight: 800; color: var(--ink);
+  margin: 1.6rem 0 0.9rem; padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+  display: flex; align-items: center;
+}
+.reg-form-title:first-child { margin-top: 0; }
+.reg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.reg-form .field { margin-bottom: 0.85rem; }
+.reg-form label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 0.3rem; }
+.reg-form input[type="text"],
+.reg-form input[type="tel"],
+.reg-form input[type="url"],
+.reg-form textarea,
+.reg-form select {
+  width: 100%; font-family: inherit; font-size: 0.9rem; color: var(--ink);
+  padding: 0.6rem 0.8rem; border: 1.5px solid var(--border); border-radius: 10px;
+  background: #ffffff; outline: none; transition: border-color 0.18s, box-shadow 0.18s;
+  resize: vertical;
+}
+.reg-form input:focus, .reg-form textarea:focus, .reg-form select:focus {
+  border-color: var(--pink); box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+.reg-form input.invalid, .reg-form textarea.invalid, .reg-form select.invalid { border-color: #dc2626; }
+.field-hint { display: block; font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; }
+.field-error { display: block; font-size: 0.76rem; color: #dc2626; font-weight: 600; margin-top: 0.25rem; min-height: 0.9em; }
+
+/* --- Shared actions --- */
+.reg-actions { display: flex; gap: 0.8rem; margin-top: 1.4rem; flex-wrap: wrap; }
+.reg-actions .btn { flex: 1; min-width: 190px; }
+
+/* --- Shared admin panel header/empty helpers --- */
+.admin-close {
+  position: absolute; top: 0.9rem; right: 1rem;
+  background: none; border: 0; font-size: 1.7rem; line-height: 1;
+  color: var(--muted); cursor: pointer;
+}
+.admin-close:hover { color: var(--pink); }
+.admin-title { font-size: 1.4rem; font-weight: 800; color: var(--ink); margin-bottom: 0.3rem; }
+.admin-empty {
+  text-align: center; color: var(--muted); font-size: 0.9rem; font-style: italic;
+  padding: 2rem 1rem; border: 1.5px dashed var(--border); border-radius: 14px;
+}
+
+@media (max-width: 800px) {
+  .reg-grid { grid-template-columns: 1fr; }
+  .reg-actions .btn { min-width: 100%; }
+  .plan-mini-grid { grid-template-columns: 1fr; }
+  .reg-modal { padding: 1rem 0.6rem; }
+  .reg-modal-box { padding: 1.6rem 1.1rem 1.8rem; border-radius: 18px; }
+}

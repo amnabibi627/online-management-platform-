@@ -1,9 +1,9 @@
 # Business Management System
 
 All-in-one business management web app: a static HTML/CSS/JavaScript site.
-Category workspaces, homepage Owner/User accounts, business-ad requests/listings,
-and the cashbook use Supabase; some presentation settings and local-only tools
-still rely on browser storage.
+Category workspaces, homepage Owner/User accounts, and the cashbook use
+Supabase; some presentation settings and local-only tools still rely on browser
+storage.
 
 ## Features
 
@@ -32,22 +32,6 @@ still rely on browser storage.
   the landing page for every visitor to read. A user can delete only their own
   review; the CEO (site owner) can delete any review and reply to any review,
   with replies visible to everyone
-- **Business registration**: a "Register Your Business" card opens a compact
-  modal form with three paid plans (15 days / PKR 2,500, 30 days / PKR 5,000,
-  1 year / PKR 60,000) picked inside the form. Requests are saved in Supabase;
-  owner and payment details are private. Payment is manually verified by the
-  CEO before the listing can be activated. WhatsApp opens with a request
-  reference for payment follow-up
-- **Business Ads panel** (CEO only): review every registration, confirm the
-  payment, then activate the ad. Server-side CEO-only operations enforce this
-  order. Expiry is set from the plan (15 days / 30 days / 1 year), with extend,
-  stop, re-activate and delete actions
-- **Running Business Ads**: a public section that lists every activated ad in
-  card format with public business details, social links and WhatsApp contact.
-  Listings are shared across devices and automatically hidden after expiry.
-  Photos and MP4/WebM videos are stored privately and become viewable only
-  after payment verification and CEO activation (up to 30 photos at 5 MB each
-  and 5 videos at 25 MB each)
 - **Cashbook**: explicit per-account, per-category income and expense entries
   stored in Supabase. Received/paid totals, receivables, unpaid expenses and
   net cash are reported separately; operational feature records are never
@@ -66,7 +50,7 @@ grouped under `assets/`.
 
 ```text
 .
-├── index.html                 Home page (accounts, ads, reviews, admin)
+├── index.html                 Home page (accounts, reviews, admin)
 ├── clinic.html                ┐
 ├── academy.html               │ 8 category pages. Each is a small HTML shell;
 ├── restaurant.html            │ content and workspaces are rendered by
@@ -95,7 +79,6 @@ grouped under `assets/`.
 │   │   ├── category/           Category scripts, split by feature (01..14)
 │   │   ├── feature-registry.js Category catalog, form fields, Supabase client
 │   │   ├── security.js         Console warning + browser-side guards
-│   │   ├── liveads.js          Public "Running Business Ads" cards
 │   │   ├── ui.js               Small shared UI helpers
 │   │   └── signup.js           Standalone sign-up page logic
 │   └── img/                    Photos and device mockup image
@@ -143,8 +126,8 @@ Just open `index.html` in a browser: no build step, no dependencies.
 
 The app loads Supabase from a CDN. Home-page features that use `localStorage`
 remain available on that browser without a connection. Category workspace
-sign-in and data, Owner/User accounts, CEO access, public reviews, business-ad
-requests/listings, and the cashbook require Supabase. Supabase-backed features
+sign-in and data, Owner/User accounts, CEO access, public reviews, and the
+cashbook require Supabase. Supabase-backed features
 cannot sign in or save/load cloud records while the service is unavailable;
 browser-local features remain limited to that device.
 
@@ -159,14 +142,6 @@ browser-local features remain limited to that device.
 - **JazzCash payments are manual.** The CEO checks the payment in JazzCash and
   approves the request in the admin panel. The site does not have payment-gateway
   verification.
-- **Business ad payments remain manual.** An owner must confirm each payment
-  in JazzCash. A paid request does not become public until the CEO activates it.
-  Legacy browser-only requests are imported as pending and must be re-verified.
-- **Ad media uses Supabase Storage.** Uploaded files are private before
-  activation and delivered with short-lived signed links only while the ad is
-  active. Previously issued links can remain usable for up to 15 minutes after
-  an ad is stopped or expires. Media remains stored until the CEO deletes its
-  request; Supabase storage capacity and billing limits still apply.
 - **The cashbook is an explicit cash-tracking tool, not double-entry
   accounting.** Older feature records are not imported as transactions, and
   cashbook totals are only as complete as the transactions the user records.

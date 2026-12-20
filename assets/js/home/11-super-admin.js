@@ -164,7 +164,6 @@ const closeAdminPanel = () => {
 
 const clearAdminConsoleCache = () => {
   closeAdminPanel();
-  closeBizAdsPanel();
   adminAccounts = [];
   adminCategorySummary = [];
   adminCategoryData = null;

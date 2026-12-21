@@ -68,8 +68,8 @@
   color: var(--muted);
   font-size: clamp(1.02rem, 1.35vw, 1.14rem);
   line-height: 1.65;
-  white-space: nowrap;
-  max-width: 100%;
+  white-space: normal;
+  max-width: 62ch;
   width: auto;
   margin: 0 auto !important;
   text-align: center !important;
@@ -271,7 +271,7 @@ body.detail-open { overflow: hidden; }
 
 .plan-card ul { list-style: none; margin-bottom: 1.6rem; flex: 1; }
 .plan-card li { padding: 0.45rem 0 0.45rem 1.5rem; position: relative; color: var(--muted); font-size: 0.95rem; }
-.plan-card li::before { content: "âœ“"; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
+.plan-card li::before { content: "✓"; position: absolute; left: 0; color: var(--pink); font-weight: 700; }
 
 /* ---------- Promotions ---------- */
 .promo-banner {
@@ -577,7 +577,7 @@ body.detail-open { overflow: hidden; }
 }
 .review-del:hover { color: var(--danger); }
 
-/* Owner reply â€” public, visible under the review */
+/* Owner reply — public, visible under the review */
 .review-reply {
   margin-top: 0.75rem; padding: 0.8rem 1rem;
   background: #f6f9fd; border: 1px solid var(--border);

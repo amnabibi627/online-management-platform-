@@ -215,7 +215,7 @@
 .industry-card { position: relative; }
 .industry-card.locked { opacity: 0.55; filter: grayscale(0.5); }
 .industry-card.locked::after {
-  content: "ðŸ”’"; position: absolute; top: 0.9rem; right: 1rem; font-size: 1.05rem;
+  content: "🔒"; position: absolute; top: 0.9rem; right: 1rem; font-size: 1.05rem;
 }
 .industry-card.allowed { border-color: var(--pink); }
 

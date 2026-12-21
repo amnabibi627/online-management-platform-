@@ -268,12 +268,12 @@ const loadAdminSubscriptionRequests = async () => {
 
   const categoryNames = Object.fromEntries(BUILTIN_CATEGORIES.map((key) => [key, catMeta(key)]));
   list.innerHTML = data.map((request) => {
-    const meta = categoryNames[request.category] || { icon: "ðŸ“", name: request.category };
+    const meta = categoryNames[request.category] || { icon: "📁", name: request.category };
     const plan = CATEGORY_PLAN_INFO[request.plan] || { label: request.plan };
     const account = adminAccounts.find((item) => item.user_id === request.user_id);
     return `<article class="admin-subscription-request">` +
-      `<div class="admin-subscription-request-head"><div><strong>${escHtml(meta.icon)} ${escHtml(meta.name)} Â· ${escHtml(plan.label)}</strong>` +
-      `<span>${escHtml(request.account_name)} Â· account ${escHtml(request.account_mobile)}${account ? ` Â· ${escHtml(account.email)}` : ""}</span></div>` +
+      `<div class="admin-subscription-request-head"><div><strong>${escHtml(meta.icon)} ${escHtml(meta.name)} · ${escHtml(plan.label)}</strong>` +
+      `<span>${escHtml(request.account_name)} · account ${escHtml(request.account_mobile)}${account ? ` · ${escHtml(account.email)}` : ""}</span></div>` +
       `<span class="admin-pill ${request.status === "approved" ? "ok" : request.status === "rejected" ? "off" : ""}">${escHtml(request.status)}</span></div>` +
       `<div class="admin-subscription-request-details"><span><b>Amount</b> PKR ${rupees(request.amount)}</span>` +
       `<span><b>JazzCash sender</b> ${escHtml(request.payer_mobile)}</span>` +

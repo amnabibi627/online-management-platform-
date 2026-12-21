@@ -36,9 +36,10 @@ const uFields = {
 
 let userModalMode = "signup"; // "signup" | "login" | "active"
 const USER_SUBSCRIPTION_PLANS = {
-  "1-month": { months: 1, amount: 2000 },
-  "3-month": { months: 3, amount: 6000 },
-  "1-year": { months: 12, amount: 20000 }
+  "1-month": { months: 1, amount: 2800, priceUsd: 10 },
+  "3-month": { months: 3, amount: 8400, priceUsd: 30 },
+  "6-month": { months: 6, amount: 16800, priceUsd: 60 },
+  "12-month": { months: 12, amount: 33600, priceUsd: 120 }
 };
 
 if (userPurpose && userSubscriptionFields) {

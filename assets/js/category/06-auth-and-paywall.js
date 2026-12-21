@@ -15,41 +15,96 @@ const showCategorySubscriptionPaywall = () => {
   const content = document.getElementById("categoryAuthContent");
   if (!modal || !content) return;
 
+  const trial = typeof categoryGetTrial === "function" ? categoryGetTrial() : null;
+  const hasSub = typeof categoryHasActiveSubscription === "function" ? categoryHasActiveSubscription() : false;
+  const isTrialEnded = !!(trial && !trial.isActive && !hasSub);
+  const isTrialActive = !!(trial && trial.isActive && !hasSub);
+
+  const modalIcon = hasSub ? "💎" : isTrialEnded ? "🔒" : "🚀";
+  const modalHeading = hasSub
+    ? "Subscription Plans (Pro Active)"
+    : isTrialEnded
+      ? "5-Day Free Trial Ended"
+      : isTrialActive
+        ? `Subscription Plans (${trial.daysLeft}d Left in Trial)`
+        : "Start Free Trial or Choose a Plan";
+  const modalMessage = hasSub
+    ? `Your paid subscription is active for ${categoryEscape(CURRENT.short)}. You can renew or switch plans below anytime.`
+    : isTrialEnded
+      ? "Your 5-day free trial has ended. Payment is now required to keep adding records in this category. (You can still leave feedback and reviews on the website for free.)"
+      : isTrialActive
+        ? `Your 5-day free trial is active (${trial.daysLeft} day(s) remaining) — no payment is required yet. Payment is only needed after your trial ends if you choose to continue.`
+        : "Start your 5-day free trial in 30 seconds — no credit card or payment required. Payment is only needed after your 5-day trial ends if you decide to continue on a paid plan.";
+  const showStartTrialCta = !categoryUser && !trial && !hasSub;
+
   content.innerHTML = `
-    <div style="text-align:center; margin-bottom:1.2rem;">
-      <div style="font-size:2.3rem; margin-bottom:0.3rem;">🔒</div>
-      <h2 id="categoryAuthTitle" style="margin:0 0 0.35rem; font-size:1.4rem; font-weight:800; color:#0f172a;">5-Day Free Trial Ended</h2>
+    <div style="text-align:center; margin-bottom:1.1rem;">
+      <div style="font-size:2.3rem; margin-bottom:0.3rem;">${modalIcon}</div>
+      <h2 id="categoryAuthTitle" style="margin:0 0 0.35rem; font-size:1.38rem; font-weight:800; color:#0f172a;">${modalHeading}</h2>
       <p style="margin:0; font-size:0.86rem; color:#64748b; line-height:1.5;">
-        Aapka 5-din ka free trial khatam ho chuka hai. Categories mein data add karne ke liye subscription plan purchase karein. (Aap website par feedback aur reviews bila rukawat de sakte hain).
+        ${modalMessage}
       </p>
     </div>
 
-    <div style="display:grid; gap:0.6rem; margin-bottom:1.2rem;">
+    ${showStartTrialCta ? `
+      <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:0.9rem 1rem; margin-bottom:1rem; text-align:center;">
+        <strong style="display:block; font-size:0.9rem; color:#166534; margin-bottom:0.45rem;">New here? Try everything free for 5 days</strong>
+        <button type="button" class="btn btn-primary" data-action-start-trial style="width:100%; padding:0.7rem; font-weight:700; border-radius:10px; background:#059669; border-color:#059669; color:#fff;">
+          Start 5-Day Free Trial (No Payment Needed) &rarr;
+        </button>
+      </div>
+      <p style="margin:0 0 0.55rem; font-size:0.78rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:0.04em; text-align:center;">Or Upgrade to a Paid Plan (Payment Reference Required)</p>
+    ` : ""}
+
+    <div style="display:grid; gap:0.6rem; margin-bottom:1.1rem;">
       <div style="border:1.5px solid #ff8f04; border-radius:12px; padding:0.85rem 1rem; background:#fff7ed; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-select-plan="3-month">
         <div>
-          <strong style="display:block; font-size:0.95rem; color:#0f172a;">3 Months (Best Value)</strong>
-          <span style="font-size:0.78rem; color:#ff8f04; font-weight:600;">Full category access</span>
+          <strong style="display:block; font-size:0.95rem; color:#0f172a;">Quarterly · 3 Months <span style="display:inline-block; margin-left:0.35rem; padding:0.12rem 0.5rem; border-radius:999px; background:#ff8f04; color:#fff; font-size:0.68rem; font-weight:800; vertical-align:middle;">RECOMMENDED</span></strong>
+          <span style="font-size:0.78rem; color:#c2410c; font-weight:600;">Full category access · No auto-renewal</span>
         </div>
-        <div style="font-size:1.15rem; font-weight:800; color:#ff8f04;">PKR 6,000</div>
+        <div style="text-align:right;">
+          <div style="font-size:1.12rem; font-weight:800; color:#ff8f04;">$30 USD</div>
+          <div style="font-size:0.74rem; color:#7c2d12; font-weight:600;">PKR 8,400</div>
+        </div>
       </div>
       <div style="border:1px solid #e2e8f0; border-radius:12px; padding:0.85rem 1rem; background:#fff; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-select-plan="1-month">
         <div>
-          <strong style="display:block; font-size:0.95rem; color:#0f172a;">1 Month</strong>
-          <span style="font-size:0.78rem; color:#64748b;">Standard access</span>
+          <strong style="display:block; font-size:0.95rem; color:#0f172a;">Monthly · 1 Month</strong>
+          <span style="font-size:0.78rem; color:#64748b;">Standard full access</span>
         </div>
-        <div style="font-size:1.1rem; font-weight:800; color:#0f172a;">PKR 2,000</div>
+        <div style="text-align:right;">
+          <div style="font-size:1.08rem; font-weight:800; color:#0f172a;">$10 USD</div>
+          <div style="font-size:0.74rem; color:#64748b; font-weight:600;">PKR 2,800</div>
+        </div>
       </div>
-      <div style="border:1px solid #e2e8f0; border-radius:12px; padding:0.85rem 1rem; background:#fff; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-select-plan="1-year">
+      <div style="border:1px solid #e2e8f0; border-radius:12px; padding:0.85rem 1rem; background:#fff; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-select-plan="6-month">
         <div>
-          <strong style="display:block; font-size:0.95rem; color:#0f172a;">Yearly (Pro)</strong>
+          <strong style="display:block; font-size:0.95rem; color:#0f172a;">Half-Yearly · 6 Months</strong>
           <span style="font-size:0.78rem; color:#64748b;">Extended access</span>
         </div>
-        <div style="font-size:1.1rem; font-weight:800; color:#0f172a;">PKR 20,000</div>
+        <div style="text-align:right;">
+          <div style="font-size:1.08rem; font-weight:800; color:#0f172a;">$60 USD</div>
+          <div style="font-size:0.74rem; color:#64748b; font-weight:600;">PKR 16,800</div>
+        </div>
+      </div>
+      <div style="border:1px solid #e2e8f0; border-radius:12px; padding:0.85rem 1rem; background:#fff; display:flex; justify-content:space-between; align-items:center; cursor:pointer;" data-select-plan="12-month">
+        <div>
+          <strong style="display:block; font-size:0.95rem; color:#0f172a;">Annual · 12 Months</strong>
+          <span style="font-size:0.78rem; color:#64748b;">Best for established teams</span>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:1.08rem; font-weight:800; color:#0f172a;">$120 USD</div>
+          <div style="font-size:0.74rem; color:#64748b; font-weight:600;">PKR 33,600</div>
+        </div>
       </div>
     </div>
 
+    <p style="margin:0 0 0.85rem; font-size:0.75rem; color:#64748b; text-align:center; line-height:1.45;">
+      No auto-renewal &bull; Cancel anytime &bull; Paid access activates after manual verification (15&ndash;60 min during business hours).
+    </p>
+
     <button type="button" class="btn btn-primary" style="width:100%; padding:0.75rem; font-weight:700; border-radius:10px; background:#ff8f04; border-color:#ff8f04; color:#fff;" data-action-pay-selected="3-month">
-      Continue with 3 Months (PKR 6,000) &rarr;
+      Continue with 3 Months ($30 / PKR 8,400) &rarr;
     </button>
   `;
   modal.classList.add("open");
@@ -96,8 +151,8 @@ const showCategoryAuth = (planId = categorySelectedPlan, mode = "signup", messag
   const alreadySignedIn = !!categoryUser;
   const priceDisplay = `$${plan.priceUsd || Math.round(plan.price / 250)} USD / PKR ${plan.price.toLocaleString()}`;
   content.innerHTML = `<p class="category-workspace-eyebrow">${categoryEscape(CURRENT.short)} subscription</p>` +
-    `<h2 id="categoryAuthTitle">Payment &amp; account setup</h2>` +
-    `<p class="category-auth-copy">Plan: <strong>${plan.label}</strong> · ${priceDisplay} · applies to ${categoryEscape(CURRENT.short)}. Pay securely via Credit/Debit Card, International Wire, or Mobile Wallet.</p>` +
+    `<h2 id="categoryAuthTitle">Paid Plan Upgrade &amp; Payment Verification</h2>` +
+    `<p class="category-auth-copy"><strong>Not needed for the 5-day free trial.</strong> Payment is only required to activate a paid plan after your trial ends (or if paying upfront). Plan: <strong>${plan.label}</strong> · ${priceDisplay} · applies to ${categoryEscape(CURRENT.short)}.</p>` +
     `<div class="category-jazzcash-box" style="text-align:left;">` +
       `<span>Global Multi-Payment Channels</span>` +
       `<strong style="font-size:1.02rem; display:block; margin:0.35rem 0; line-height:1.45;">💳 Card / PayPal: Online Checkout<br>🏦 Wire: IBAN PK92MEZN0001020304050607 (SWIFT: MEZNPKKA)<br>📱 Mobile Wallet: 0304 295 4627</strong>` +
@@ -110,7 +165,7 @@ const showCategoryAuth = (planId = categorySelectedPlan, mode = "signup", messag
     `<label>Sender contact / mobile<input name="payerMobile" type="tel" inputmode="tel" required placeholder="Phone, email or sender identifier"></label>` +
     `<label>Transaction / reference ID<input name="paymentReference" type="text" required maxlength="100" autocomplete="off" placeholder="Card TID, wire reference or receipt #"></label>` +
     `<label class="category-subscription-ack"><input name="categoryOnly" type="checkbox" required> I understand this purchase activates ${categoryEscape(CURRENT.short)}.</label>` +
-    `<p class="category-auth-copy">After submission, the administrator verifies the payment reference to activate cloud access worldwide.</p>` +
+    `<p class="category-auth-copy">After you submit your payment reference, the administrator verifies it and activates paid access for this category.</p>` +
     `<p class="category-auth-error" role="alert">${categoryEscape(message)}</p>` +
     `<button class="btn btn-primary" type="submit">${alreadySignedIn ? "Submit payment for verification" : signup ? "Create account & submit payment" : "Sign in & submit payment"}</button></form>` +
     (alreadySignedIn ? `<p class="category-auth-switch">Signed in as ${categoryEscape(categoryUser.user_metadata?.mobile || categoryUser.email)}. <button type="button" data-auth-signout>Use another account</button></p>` :

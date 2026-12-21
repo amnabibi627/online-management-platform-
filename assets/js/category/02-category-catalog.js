@@ -10,9 +10,10 @@ const CATEGORY_SITE_URL = "https://onlinemanagement.site";
 const CATEGORY_MODULES = window.OMS_FEATURE_MODULES;
 const CATEGORY_SUPABASE = CATEGORY_MODULES.supabaseClient;
 const CATEGORY_SUBSCRIPTION_PLANS = {
-  "1-month": { label: "1 Month", months: 1, price: 2000, priceUsd: 9 },
-  "3-month": { label: "3 Months", months: 3, price: 6000, priceUsd: 24 },
-  "1-year": { label: "1 Year", months: 12, price: 20000, priceUsd: 69 }
+  "1-month": { label: "1 Month (Monthly)", months: 1, price: 2800, priceUsd: 10 },
+  "3-month": { label: "3 Months (Quarterly)", months: 3, price: 8400, priceUsd: 30 },
+  "6-month": { label: "6 Months (Half-Yearly)", months: 6, price: 16800, priceUsd: 60 },
+  "12-month": { label: "12 Months (Annual)", months: 12, price: 33600, priceUsd: 120 }
 };
 
 const CATEGORIES = {

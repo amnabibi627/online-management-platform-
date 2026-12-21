@@ -93,8 +93,37 @@ h1, h2, h3, h4, .brand {
 
 .brand {
   font-weight: 800; font-size: 1.05rem; text-decoration: none; color: var(--navy);
-  white-space: nowrap; display: inline-flex !important; align-items: center !important; gap: 0.7rem;
+  white-space: nowrap; display: inline-flex !important; align-items: center !important; gap: 0.65rem;
   flex-shrink: 0 !important;
+  transition: transform 0.18s ease;
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ff981a 0%, #ff8f04 52%, #ea580c 100%);
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px -4px rgba(255, 143, 4, 0.48);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brand:hover .brand-mark {
+  transform: rotate(-3deg) scale(1.04);
+  box-shadow: 0 8px 18px -4px rgba(255, 143, 4, 0.6);
+}
+
+.brand-mark svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 .brand-avatar {
@@ -111,7 +140,7 @@ h1, h2, h3, h4, .brand {
 .brand-avatar.has-photo { color: transparent; }
 .header-avatar-hint,
 .brand-avatar::after {
-  content: "ðŸ“·";
+  content: "📷";
   position: absolute; inset: auto 0 0 0;
   height: 15px; font-size: 0.55rem;
   display: grid; place-items: center;

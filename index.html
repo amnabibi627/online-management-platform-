@@ -10,8 +10,8 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
   <link rel="canonical" href="https://onlinemanagement.site/" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="favicon.svg" />
+  <link rel="icon" href="favicon.svg?v=20261221Brand" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg?v=20261221Brand" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Online Management Site" />
   <meta property="og:title" content="Online Management Site: All-in-One Global Enterprise Platform" />
@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261115Organized" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261221Pricing" />
   <link rel="stylesheet" href="assets/css/pages/home-signup-modal.css?v=20261115Organized" />
   <script src="assets/js/security.js?v=20261115Organized"></script>
 </head>
@@ -34,7 +34,13 @@
   <header class="site-header" id="top">
     <div class="header-container">
       <div class="header-inner">
-        <a href="#top" class="brand brand-profile">
+        <a href="#top" class="brand brand-profile" aria-label="Online Management Site home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M5 8.5 16 3l11 5.5v15L16 29 5 23.5v-15Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="m10 16 4 4 8-9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
           <span class="brand-info">
             <span class="brand-name">Online <span class="brand-highlight">Management</span> Site</span>
           </span>
@@ -43,6 +49,7 @@
         <nav class="main-nav" id="mainNav" aria-label="Main navigation">
           <a href="#top" class="nav-link active">Home</a>
           <a href="#industries" class="nav-link">Categories</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
           <a href="#owner-details" class="nav-link">Owner</a>
           <a href="#reviews" class="nav-link">Feedback</a>
         </nav>
@@ -97,7 +104,7 @@
         <div class="section-head">
           <h2 class="section-title">Select <span class="accent">Category</span></h2>
           <p class="section-subtitle">
-            Open your portal, get a subscription plan, and manage all your business data online.
+            Choose your business to open its portal.
           </p>
         </div>
 
@@ -627,27 +634,27 @@
         <div class="reg-modal-head" style="text-align: center;">
           <h3 class="reg-form-title-modal" id="subModalTitle" style="text-align: center; margin-bottom: 0.35rem;">Subscription Plans</h3>
           <p class="reg-modal-sub" style="text-align: center; margin: 0.35rem auto 1.15rem; max-width: 580px; font-size: 0.88rem; color: #a1a1aa; line-height: 1.5;">
-            Select your plan, enter your details, and submit form to contact the owner on WhatsApp to send payment &amp; activate your plan.
+            New here? Start your <strong>5-day free trial first</strong> with <strong>Sign Up Free</strong> — no credit card or payment needed. Payment is only required after your trial ends if you choose to continue on a paid plan. To purchase a paid plan now, select a duration below and submit to contact the owner on WhatsApp.
           </p>
         </div>
 
         <form class="reg-form sub-purchase-form" id="subPurchaseForm" novalidate>
           <div class="sub-plans-4grid" id="subPlanGrid">
             <button type="button" class="plan-mini sub-plan-card" data-sub-plan="1-month" data-sub-price="10" data-sub-label="1 Month">
-              <span class="plan-mini-name">1 Month</span>
-              <span class="plan-mini-price"><strong>$ 10</strong></span>
+              <span class="plan-mini-name">Monthly · 1 Month</span>
+              <span class="plan-mini-price"><strong>$10</strong><small style="display:block;font-size:0.74rem;color:#64748b;font-weight:600;">PKR 2,800</small></span>
             </button>
             <button type="button" class="plan-mini sub-plan-card selected" data-sub-plan="3-month" data-sub-price="30" data-sub-label="3 Month">
-              <span class="plan-mini-name">3 Month</span>
-              <span class="plan-mini-price"><strong>$ 30</strong></span>
+              <span class="plan-mini-name">Quarterly · 3 Months ★</span>
+              <span class="plan-mini-price"><strong>$30</strong><small style="display:block;font-size:0.74rem;color:#9a3412;font-weight:600;">PKR 8,400</small></span>
             </button>
             <button type="button" class="plan-mini sub-plan-card" data-sub-plan="6-month" data-sub-price="60" data-sub-label="6 Month">
-              <span class="plan-mini-name">6 Month</span>
-              <span class="plan-mini-price"><strong>$ 60</strong></span>
+              <span class="plan-mini-name">Half-Yearly · 6 Months</span>
+              <span class="plan-mini-price"><strong>$60</strong><small style="display:block;font-size:0.74rem;color:#64748b;font-weight:600;">PKR 16,800</small></span>
             </button>
             <button type="button" class="plan-mini sub-plan-card" data-sub-plan="12-month" data-sub-price="120" data-sub-label="12 Month">
-              <span class="plan-mini-name">12 Month</span>
-              <span class="plan-mini-price"><strong>$ 120</strong></span>
+              <span class="plan-mini-name">Annual · 12 Months</span>
+              <span class="plan-mini-price"><strong>$120</strong><small style="display:block;font-size:0.74rem;color:#64748b;font-weight:600;">PKR 33,600</small></span>
             </button>
           </div>
           <input type="hidden" id="subSelectedPlan" name="subSelectedPlan" value="3-month" />
@@ -744,7 +751,7 @@
               <svg class="sub-btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
               </svg>
-              <span class="sub-btn-text">Submit Form &amp; Contact on WhatsApp ($ 30)</span>
+              <span class="sub-btn-text">Submit Form &amp; Contact on WhatsApp ($30 / PKR 8,400)</span>
             </button>
             <button type="reset" class="btn btn-outline btn-lg" id="subCancelBtn">Clear Form</button>
           </div>
@@ -752,13 +759,99 @@
       </div>
     </div>
 
+    <!-- ========== PRICING & POLICIES ========== -->
+    <section class="section pricing-section" id="pricing" aria-labelledby="pricingTitle">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" id="pricingTitle">Simple, Transparent <span class="accent">Pricing</span></h2>
+          <p class="section-subtitle">
+            All prices shown in USD and PKR.
+          </p>
+        </div>
+
+        <!-- 4 Paid Subscription Plan Cards -->
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <span class="pricing-tier">Monthly</span>
+            <h3 class="pricing-duration">1 Month</h3>
+            <div class="pricing-price-block">
+              <div class="pricing-usd"><strong>$10</strong><span>USD / 1 mo</span></div>
+              <div class="pricing-pkr">PKR 2,800</div>
+            </div>
+            <ul class="pricing-features">
+              <li>Full access for 1 month</li>
+              <li>Unlimited records &amp; Recycle Bin</li>
+              <li>Print receipts &amp; PDF export</li>
+              <li>Mobile &amp; PC access</li>
+              <li>No auto-renewal</li>
+            </ul>
+            <button type="button" class="btn btn-outline pricing-cta" data-open-sub-plan="1-month">Choose Monthly</button>
+          </article>
+
+          <article class="pricing-card is-recommended">
+            <span class="pricing-badge">★ Recommended</span>
+            <span class="pricing-tier">Quarterly</span>
+            <h3 class="pricing-duration">3 Months</h3>
+            <div class="pricing-price-block">
+              <div class="pricing-usd"><strong>$30</strong><span>USD / 3 mo</span></div>
+              <div class="pricing-pkr">PKR 8,400</div>
+            </div>
+            <ul class="pricing-features">
+              <li>Full access for 3 months</li>
+              <li>Unlimited records &amp; Recycle Bin</li>
+              <li>Print receipts &amp; PDF export</li>
+              <li>Priority WhatsApp onboarding</li>
+              <li>No auto-renewal</li>
+            </ul>
+            <button type="button" class="btn btn-primary pricing-cta" data-open-sub-plan="3-month">Choose Quarterly &rarr;</button>
+          </article>
+
+          <article class="pricing-card">
+            <span class="pricing-tier">Half-Yearly</span>
+            <h3 class="pricing-duration">6 Months</h3>
+            <div class="pricing-price-block">
+              <div class="pricing-usd"><strong>$60</strong><span>USD / 6 mo</span></div>
+              <div class="pricing-pkr">PKR 16,800</div>
+            </div>
+            <ul class="pricing-features">
+              <li>Full access for 6 months</li>
+              <li>Unlimited records &amp; Recycle Bin</li>
+              <li>Print receipts &amp; PDF export</li>
+              <li>Priority WhatsApp support</li>
+              <li>No auto-renewal</li>
+            </ul>
+            <button type="button" class="btn btn-outline pricing-cta" data-open-sub-plan="6-month">Choose Half-Yearly</button>
+          </article>
+
+          <article class="pricing-card">
+            <span class="pricing-tier">Annual</span>
+            <h3 class="pricing-duration">12 Months</h3>
+            <div class="pricing-price-block">
+              <div class="pricing-usd"><strong>$120</strong><span>USD / 12 mo</span></div>
+              <div class="pricing-pkr">PKR 33,600</div>
+            </div>
+            <ul class="pricing-features">
+              <li>Full access for 12 months</li>
+              <li>Unlimited records &amp; Recycle Bin</li>
+              <li>Print receipts &amp; PDF export</li>
+              <li>Dedicated setup assistance</li>
+              <li>No auto-renewal</li>
+            </ul>
+            <button type="button" class="btn btn-outline pricing-cta" data-open-sub-plan="12-month">Choose Annual</button>
+          </article>
+        </div>
+
+        <p class="pricing-rate-note">PKR amounts shown at an indicative rate of PKR 280 / $1 USD. Final PKR amount is confirmed before payment.</p>
+      </div>
+    </section>
+
     <!-- ========== OWNER DETAILS ========== -->
     <section class="section owner-details" id="owner-details">
       <div class="container owner-inner">
         <div class="section-head">
-          <h2 class="section-title">Owner <span class="accent">Details</span></h2>
+          <h2 class="section-title">About the <span class="accent">Founder</span></h2>
           <p class="section-subtitle">
-            Explore the owner's portfolio to learn more, or contact directly if you have questions or need help.
+            Simple cloud software built for growing businesses.
           </p>
         </div>
 
@@ -769,14 +862,33 @@
           <input type="file" id="ownerAvatarInput" accept="image/*" hidden />
           <div class="owner-profile-body">
             <h3 class="owner-profile-name" style="color:#000000;">Amna Bibi</h3>
-            <p class="owner-profile-role">Founder &amp; CEO of Online Management Site</p>
+            <p class="owner-profile-role">Founder &amp; CEO — Online Management Site</p>
             <p class="owner-profile-bio">
-              Hi, I'm Amna Bibi. I am a BS IT student and the Founder &amp; CEO of Online Management Site. If you want a custom, professional website designed for your business, feel free to contact me. I am also an active freelancer on Fiverr specializing in Influencer Marketing. Additionally, I provide online classes for anyone wanting to learn Fiverr freelancing and start their own freelancing journey.
+              As a BS IT founder and software builder, I created <strong>Online Management Site</strong> with a clear mission: to replace messy paper registers, fragile spreadsheets, and overly complex enterprise tools with one clean, affordable cloud platform built for real businesses.
             </p>
 
+            <div class="founder-highlights">
+              <div class="founder-highlight-item">
+                <strong>Our Mission</strong>
+                <span>Give clinics, academies, restaurants, stores, salons, fuel stations, pharmacies, and labs one simple workspace for daily operations.</span>
+              </div>
+              <div class="founder-highlight-item">
+                <strong>Problems We Solve</strong>
+                <span>Eliminates lost records, slow manual billing, missed appointments, untracked dues, and hard-to-read reports with instant search and backups.</span>
+              </div>
+              <div class="founder-highlight-item">
+                <strong>Direct Product Support</strong>
+                <span>Hands-on onboarding, portal setup guidance, and direct technical assistance over WhatsApp and email whenever your team needs help.</span>
+              </div>
+              <div class="founder-highlight-item">
+                <strong>Technical Focus</strong>
+                <span>BS IT foundation focused on responsive web software, cloud-synced business workflows, printable receipts/PDFs, and continuous product upgrades.</span>
+              </div>
+            </div>
+
             <div class="owner-profile-actions">
-              <button type="button" class="btn btn-primary btn-lg" id="contactOwnerToggle" aria-expanded="false" aria-controls="ownerSocials">Contact Owner</button>
-              <button type="button" class="btn btn-outline btn-lg" id="portfolioToggle" aria-expanded="false" aria-controls="ownerPortfolio">View Portfolio</button>
+              <button type="button" class="btn btn-primary btn-lg" id="contactOwnerToggle" aria-expanded="false" aria-controls="ownerSocials">Contact Support</button>
+              <button type="button" class="btn btn-outline btn-lg" id="portfolioToggle" aria-expanded="false" aria-controls="ownerPortfolio">Personal Portfolio</button>
             </div>
             <div class="owner-socials" id="ownerSocials" hidden>
               <a href="https://www.facebook.com/profile.php?id=61592411609927" target="_blank" rel="noopener" class="social-icon" title="Facebook" aria-label="Facebook">
@@ -894,7 +1006,7 @@
           <div id="signupStepMain">
             <div class="card-heading">
               <h2 id="signup-title" class="signup-title">Create your account</h2>
-              <p class="signup-sub">Enter your Gmail or Mobile number to start your 5-day free access.</p>
+              <p class="signup-sub">Enter your Gmail or Mobile number to start your 5-day free trial — <strong>no credit card or payment required</strong>. Payment is only needed after your trial ends if you choose to upgrade.</p>
             </div>
 
             <form id="signupAccountForm" class="signup-phone-form" novalidate>
@@ -1026,6 +1138,9 @@
             <div class="signup-modal-footer">
               <p class="modal-switch-text" style="border-top: none; padding-top: 0;">
                 Already have an account? <a href="#" id="toggleToPasswordLogin">Log in with password</a>
+              </p>
+              <p class="modal-switch-text" style="border-top: none; padding-top: 0.25rem; font-size: 0.8rem;">
+                Paid plan details are separate — <a href="#pricing" data-tour-pricing>View Paid Plans &amp; Pricing &rarr;</a>
               </p>
             </div>
           </div>
@@ -1178,94 +1293,7 @@
               <input type="text" id="ufPass" maxlength="64" autocomplete="new-password" />
               <span class="field-error" id="ufPassErr"></span>
             </div>
-
-            <div class="field user-purpose-field" hidden>
-              <label for="ufPurpose">What would you like to do? <em>*</em></label>
-              <select id="ufPurpose">
-                <option value="community">Create a free account for reviews</option>
-                <option value="subscription">Request a paid category subscription</option>
-              </select>
-            </div>
-
-            <div id="ufSubscriptionFields" class="user-subscription-fields" hidden>
-              <p class="user-subscription-note">Choose a category and plan. After sending payment, enter the JazzCash sender number and transaction reference. Access starts only after the CEO verifies and approves your request.</p>
-              <div class="form-row">
-                <div class="field">
-                  <label for="ufSubscriptionCategory">Business category <em>*</em></label>
-                  <select id="ufSubscriptionCategory">
-                    <option value="">Choose a category</option>
-                    <option value="clinic">Clinic</option>
-                    <option value="academy">Academy</option>
-                    <option value="restaurant">Restaurant</option>
-                    <option value="generalstore">General Store</option>
-                    <option value="beautysalon">Beauty Salon</option>
-                    <option value="petrolpump">Petrol Pump</option>
-                    <option value="medicalstore">Medical Store</option>
-                    <option value="laboratory">Laboratory</option>
-                  </select>
-                  <span class="field-error" id="ufSubscriptionCategoryErr"></span>
-                </div>
-                <div class="field">
-                  <label for="ufSubscriptionPlan">Subscription plan <em>*</em></label>
-                  <select id="ufSubscriptionPlan">
-                    <option value="">Choose a plan</option>
-                    <option value="1-month">$9 USD / 1 Month (PKR 2,000)</option>
-                    <option value="3-month">$24 USD / 3 Months (PKR 6,000)</option>
-                    <option value="1-year">$69 USD / 1 Year (PKR 20,000)</option>
-                  </select>
-                  <span class="field-error" id="ufSubscriptionPlanErr"></span>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="ufPayerMobile">Payment sender phone / ID <em>*</em></label>
-                  <div class="phone-input-group">
-                  <select id="ufPayerCountryCode" class="phone-country-select" aria-label="Country Code">
-                    <option value="+92" selected>PK (+92)</option>
-                    <option value="+1">US (+1)</option>
-                    <option value="+44">UK (+44)</option>
-                    <option value="+971">UAE (+971)</option>
-                    <option value="+966">SA (+966)</option>
-                    <option value="+91">IN (+91)</option>
-                    <option value="+1">CA (+1)</option>
-                    <option value="+61">AU (+61)</option>
-                    <option value="+49">DE (+49)</option>
-                    <option value="+33">FR (+33)</option>
-                    <option value="+86">CN (+86)</option>
-                    <option value="+90">TR (+90)</option>
-                    <option value="+60">MY (+60)</option>
-                    <option value="+65">SG (+65)</option>
-                    <option value="+974">QA (+974)</option>
-                    <option value="+968">OM (+968)</option>
-                    <option value="+965">KW (+965)</option>
-                    <option value="+973">BH (+973)</option>
-                    <option value="+880">BD (+880)</option>
-                    <option value="+93">AF (+93)</option>
-                    <option value="+20">EG (+20)</option>
-                    <option value="+27">ZA (+27)</option>
-                    <option value="+34">ES (+34)</option>
-                    <option value="+39">IT (+39)</option>
-                    <option value="+81">JP (+81)</option>
-                    <option value="+82">KR (+82)</option>
-                    <option value="+7">RU (+7)</option>
-                    <option value="+55">BR (+55)</option>
-                    <option value="+52">MX (+52)</option>
-                    <option value="+62">ID (+62)</option>
-                    <option value="+63">PH (+63)</option>
-                    <option value="+234">NG (+234)</option>
-                    <option value="+254">KE (+254)</option>
-                  </select>
-                    <input type="tel" id="ufPayerMobile" inputmode="numeric" maxlength="20" autocomplete="tel" />
-                  </div>
-                  <span class="field-error" id="ufPayerMobileErr"></span>
-                </div>
-                <div class="field">
-                  <label for="ufPaymentReference">Transaction / reference ID <em>*</em></label>
-                  <input type="text" id="ufPaymentReference" maxlength="100" autocomplete="off" />
-                  <span class="field-error" id="ufPaymentReferenceErr"></span>
-                </div>
-              </div>
-            </div>
+            <!-- Paid subscription / payment reference fields live separately in #subscriptionModal -->
           </div>
 
           <!-- Login fields -->
@@ -1663,7 +1691,7 @@
   <script src="assets/js/home/05-navigation-and-hero.js?v=20261115Organized"></script>
   <script src="assets/js/home/06-owner-account.js?v=20261115Organized"></script>
   <script src="assets/js/home/07-user-accounts.js?v=20261115Organized"></script>
-  <script src="assets/js/home/08-user-auth-modal.js?v=20261115Organized"></script>
+  <script src="assets/js/home/08-user-auth-modal.js?v=20261221Pricing"></script>
   <script src="assets/js/home/09-ceo-account.js?v=20261115Organized"></script>
   <script src="assets/js/home/10-features-and-data-sheet.js?v=20261115Organized"></script>
   <script src="assets/js/home/11-super-admin.js?v=20261115Organized"></script>
@@ -1671,8 +1699,9 @@
   <script src="assets/js/home/13-category-admin.js?v=20261115Organized"></script>
   <script src="assets/js/home/14-avatar-and-portfolio.js?v=20261115Organized"></script>
   <script src="assets/js/home/15-reviews.js?v=20261115Organized"></script>
-  <script src="assets/js/home/18-init-and-subscriptions.js?v=20261115Organized"></script>
+  <script src="assets/js/home/18-init-and-subscriptions.js?v=20261221Pricing"></script>
   <script src="assets/js/home/19-user-profile.js?v=20261115Organized"></script>
+  <script src="assets/js/home/20-product-tour.js?v=20261221RealUI"></script>
   <script src="assets/js/ui.js?v=20261115Organized"></script>
 
         <!-- ========== TERMS OF USE & PRIVACY POLICY MODAL ========== -->
@@ -1738,18 +1767,28 @@
           </div>
 
           <div class="legal-clause">
-            <div class="legal-clause-title"><span class="legal-num-badge">3</span> Security &amp; Encryption</div>
-            <p>Your records are protected with industry-standard TLS 1.3 encryption in transit and secure AES-256 cloud database storage with daily automated backups.</p>
+            <div class="legal-clause-title"><span class="legal-num-badge">3</span> Infrastructure Security &amp; Encryption</div>
+            <p>Transport encryption (HTTPS/HSTS) and cloud database storage are provided by our hosting and backend providers (<strong>Cloudflare Pages</strong> and <strong>Supabase</strong>). Account records are isolated per user with Supabase PostgreSQL Row Level Security (RLS), and web delivery enforces strict CSP and security headers.</p>
           </div>
 
           <div class="legal-clause">
-            <div class="legal-clause-title"><span class="legal-num-badge">4</span> Data Export &amp; Deletion Rights</div>
-            <p>You have full control over your records. You can download your data anytime or permanently delete items from your Recycle Bin with instant purging.</p>
+            <div class="legal-clause-title"><span class="legal-num-badge">4</span> Data Retention, Export &amp; Deletion</div>
+            <p>Active records stay in your account until you edit, delete, or purge them. Deleted items move to the Recycle Bin for recovery until permanently purged. Daily 7-day rolling snapshots are stored locally in your browser (not a cloud restore guarantee), so we recommend regular manual JSON/CSV backup downloads. You may request full account and cloud data deletion anytime via email or WhatsApp.</p>
           </div>
 
           <div class="legal-clause">
-            <div class="legal-clause-title"><span class="legal-num-badge">5</span> Direct Support &amp; Contact</div>
-            <p>If you have any questions or need technical support, you can reach us directly:</p>
+            <div class="legal-clause-title"><span class="legal-num-badge">5</span> Third-Party Services &amp; Data Sharing</div>
+            <p>We strictly never sell customer data to advertisers. We use <strong>Supabase</strong> (authentication, subscriptions &amp; cloud storage), <strong>Cloudflare Pages</strong> (HTTPS hosting, security headers &amp; basic performance insights), <strong>Google Fonts</strong> (typography), <strong>jsDelivr CDN</strong> (loading the Supabase client library), and <strong>WhatsApp</strong> (only when you choose to send a support or payment message).</p>
+          </div>
+
+          <div class="legal-clause">
+            <div class="legal-clause-title"><span class="legal-num-badge">6</span> Security Roadmap &amp; Healthcare Notice</div>
+            <p>Online Management Site has not yet completed an independent third-party security audit, nor is it certified under HIPAA, SOC 2, or ISO 27001. Staff-level role-based access (RBAC), two-factor authentication (2FA), immutable audit logs, and restore-tested cloud backups are planned roadmap upgrades. Please evaluate your local compliance obligations before storing regulated medical data.</p>
+          </div>
+
+          <div class="legal-clause">
+            <div class="legal-clause-title"><span class="legal-num-badge">7</span> Direct Support &amp; Contact</div>
+            <p>If you have any questions, deletion requests, or security reports, contact us directly:</p>
             <p style="margin-top:0.35rem; font-size:0.86rem; color:#0f172a;">
               <strong>Phone / WhatsApp:</strong> +92 304 295 4627 &bull; <strong>Email:</strong> onlinemanagementsite627@gmail.com
             </p>
@@ -1758,7 +1797,7 @@
       </div>
 
       <div class="legal-modal-footer">
-        <span class="legal-footer-note">&#128274; 100% Secure &bull; User Privacy Protected</span>
+        <span class="legal-footer-note">&#128274; Transparent Security &bull; User Privacy Protected</span>
         <div class="legal-footer-btns">
           <button type="button" class="btn btn-primary" id="acceptLegalCharterBtn" style="padding:0.45rem 1.25rem; font-size:0.85rem;">I Understand &amp; Agree</button>
         </div>

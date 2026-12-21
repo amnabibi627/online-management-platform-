@@ -76,7 +76,7 @@ button { -webkit-tap-highlight-color: transparent; }
   height: 38px;
   place-items: center;
   border-radius: 12px;
-  background: var(--brand);
+  background: linear-gradient(135deg, #ff981a 0%, #ff8f04 52%, #ea580c 100%);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(255, 143, 4, 0.3);
   transition: transform 0.2s ease, box-shadow 0.2s ease;

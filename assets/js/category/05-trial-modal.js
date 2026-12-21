@@ -277,7 +277,7 @@ const showCategoryTrialModal = (viewMode = "overview") => {
       <div id="signupStepMain" style="${isLogin ? 'display:none;' : 'display:block;'}">
         <div class="card-heading">
           <h2 id="signup-title" class="signup-title">Create your account</h2>
-          <p class="signup-sub">Enter your Gmail or Mobile number to start your 5-day free access.</p>
+          <p class="signup-sub">Enter your Gmail or Mobile number to start your 5-day free trial — <strong>no credit card or payment required</strong>. Payment is only needed after your trial ends if you choose to upgrade.</p>
         </div>
 
         <form id="signupAccountForm" class="signup-phone-form" novalidate>

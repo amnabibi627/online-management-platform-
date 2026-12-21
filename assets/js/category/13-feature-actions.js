@@ -268,6 +268,11 @@ const initCategoryTools = async () => {
       }
       return;
     }
+    if (event.target.closest("[data-action-start-trial]")) {
+      closeCategoryAuth();
+      showCategoryTrialModal("signup");
+      return;
+    }
     if (event.target.closest("[data-action-view-paywall], #categoryHeroPlans")) {
       showCategorySubscriptionPaywall();
       return;

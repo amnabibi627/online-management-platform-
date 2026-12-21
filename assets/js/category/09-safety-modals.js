@@ -89,24 +89,24 @@ const showCategorySafetyModal = () => {
   body.innerHTML = `
     <div class="safety-status-badge">
       <span class="safety-status-dot"></span>
-      <span>Encrypted Database Active &bull; Multi-Tenant Isolation &bull; TLS 1.3</span>
+      <span>Supabase RLS Multi-Tenant Isolation &bull; HTTPS Delivery</span>
     </div>
 
     <p style="margin-bottom:0.75rem; font-size:0.88rem; color:#475569;">
-      Your business data is protected by multi-tenant database isolation. Patient health records, store invoices, and customer transactions are private and never accessible to other accounts.
+      Account records are isolated per user via Supabase PostgreSQL Row Level Security (RLS). Rolling snapshots below are stored <strong>locally in this browser</strong> for quick recovery — please also download regular JSON backups for off-device safety.
     </p>
 
-    <div class="safety-section-title">ðŸ”„ Automatic Daily Rolling Backups (Last 7 Days)</div>
+    <div class="safety-section-title">🔄 Browser-Local Rolling Snapshots (Last 7 Days)</div>
     <div class="safety-snapshots-list">
       ${snapshotsHtml}
     </div>
 
     <div class="safety-actions-grid">
       <button type="button" class="btn btn-primary" id="safetyDownloadBackupBtn">
-        <span>ðŸ’¾ Download JSON Backup</span>
+        <span>💾 Download JSON Backup</span>
       </button>
       <button type="button" class="btn btn-outline" id="safetyUploadBackupBtn">
-        <span>ðŸ“‚ Upload &amp; Restore File</span>
+        <span>📂 Upload &amp; Restore File</span>
       </button>
     </div>
   `;

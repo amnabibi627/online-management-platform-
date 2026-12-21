@@ -77,16 +77,20 @@ const categoryEnsureToolsUi = () => {
       `<p>We only store information necessary to provide the service: your business name, contact info (phone/email) for login, and the operational records you choose to input.</p></div>` +
       `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">2</span> Zero Data Selling (Guaranteed)</div>` +
       `<p>We strictly never sell, rent, trade, or share your business data, patient records, customer contacts, or financial figures with any advertisers or third parties.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">3</span> Security &amp; Encryption</div>` +
-      `<p>Your records are protected with industry-standard TLS 1.3 encryption in transit and secure AES-256 cloud database storage with daily automated backups.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">4</span> Data Export &amp; Deletion Rights</div>` +
-      `<p>You have full control over your records. You can download your data anytime or permanently delete items from your Recycle Bin with instant purging.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">5</span> Direct Support &amp; Contact</div>` +
-      `<p>If you have any questions or need technical support, you can reach us directly:<br /><strong>Phone / WhatsApp:</strong> +92 304 295 4627 &bull; <strong>Email:</strong> onlinemanagementsite627@gmail.com</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">3</span> Infrastructure Security &amp; Encryption</div>` +
+      `<p>HTTPS/HSTS transport encryption and cloud database storage are provided by <strong>Cloudflare Pages</strong> and <strong>Supabase</strong>. Records are isolated per user via Supabase PostgreSQL Row Level Security (RLS), alongside strict CSP and browser security headers.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">4</span> Data Retention, Export &amp; Deletion</div>` +
+      `<p>Active records stay in your account until edited, deleted, or purged. Deleted items stay in the Recycle Bin until permanently purged. Daily 7-day rolling snapshots are stored locally in your browser only — please download regular JSON/CSV backups. You may request full account deletion anytime via support.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">5</span> Third-Party Services &amp; Data Sharing</div>` +
+      `<p>We never sell customer data. Technical providers used to operate the service: <strong>Supabase</strong> (auth, subscriptions &amp; cloud DB), <strong>Cloudflare Pages</strong> (HTTPS hosting &amp; performance telemetry), <strong>Google Fonts</strong>, <strong>jsDelivr CDN</strong>, and <strong>WhatsApp</strong> (only when you initiate support or payment messages).</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">6</span> Security Roadmap &amp; Healthcare Notice</div>` +
+      `<p>No independent third-party audit or HIPAA/SOC 2 certification has been completed yet. Staff-level RBAC, 2FA, immutable audit logs, and restore-tested cloud backups are planned roadmap upgrades. Please review compliance requirements before storing regulated patient data.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">7</span> Direct Support &amp; Contact</div>` +
+      `<p>Questions, deletion requests, or security reports:<br /><strong>Phone / WhatsApp:</strong> +92 304 295 4627 &bull; <strong>Email:</strong> onlinemanagementsite627@gmail.com</p></div>` +
       `</div>` +
       `</div>` +
       `<div class="legal-modal-footer">` +
-      `<span class="legal-footer-note">&#128274; 100% Secure &bull; User Privacy Protected</span>` +
+      `<span class="legal-footer-note">&#128274; Transparent Security &bull; User Privacy Protected</span>` +
       `<div class="legal-footer-btns">` +
       `<button type="button" class="btn btn-primary" data-close-privacy style="padding:0.45rem 1.25rem; font-size:0.85rem;">I Understand &amp; Agree</button>` +
       `</div>` +

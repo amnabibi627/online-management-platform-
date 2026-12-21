@@ -61,32 +61,32 @@ const categoryEnsureToolsUi = () => {
       `</div>` +
       `<div class="legal-modal-body">` +
       `<div class="legal-tab-content is-active" id="catLegalTabTerms" role="tabpanel">` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">1</span> Software License &amp; Usage</div>` +
-      `<p>This software is provided to manage your daily business operations (invoices, inventory, records, reports). You agree to use it responsibly and lawfully for your business.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">2</span> Account Security</div>` +
-      `<p>You are responsible for keeping your login credentials and password secure. All activity carried out under your account remains your responsibility.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">3</span> 100% Data Ownership</div>` +
-      `<p>You retain 100% full ownership of all data you enter (sales, customer ledgers, patient records, products). We never claim any ownership over your business data.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">4</span> Subscriptions &amp; Cloud Service</div>` +
-      `<p>Subscriptions cover cloud hosting, storage, updates, and customer support. All plans have upfront pricing with zero hidden charges.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">5</span> Backups &amp; Account Control</div>` +
-      `<p>You can export complete backups (JSON/CSV) of your business data at any time. You can also delete your records or close your account whenever you choose.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">1</span> Using the Software</div>` +
+      `<p>Use this software to manage your daily business work (bills, stock, records, and reports) in a safe and legal way.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">2</span> Your Account Login</div>` +
+      `<p>Keep your login details and password safe. You are responsible for what happens inside your account.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">3</span> You Own Your Data</div>` +
+      `<p>All records you add (sales, customer dues, patient records, products) belong 100% to you. We do not claim ownership of your data.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">4</span> Plans &amp; Payments</div>` +
+      `<p>Paid plans cover online hosting, storage, updates, and support. All prices are shown upfront with no hidden fees.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">5</span> Backups &amp; Control</div>` +
+      `<p>You can download a full backup (JSON or CSV) of your data anytime. You can also delete your records or close your account whenever you want.</p></div>` +
       `</div>` +
       `<div class="legal-tab-content" id="catLegalTabPrivacy" role="tabpanel">` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">1</span> Information We Store</div>` +
-      `<p>We only store information necessary to provide the service: your business name, contact info (phone/email) for login, and the operational records you choose to input.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">2</span> Zero Data Selling (Guaranteed)</div>` +
-      `<p>We strictly never sell, rent, trade, or share your business data, patient records, customer contacts, or financial figures with any advertisers or third parties.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">3</span> Infrastructure Security &amp; Encryption</div>` +
-      `<p>HTTPS/HSTS transport encryption and cloud database storage are provided by <strong>Cloudflare Pages</strong> and <strong>Supabase</strong>. Records are isolated per user via Supabase PostgreSQL Row Level Security (RLS), alongside strict CSP and browser security headers.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">4</span> Data Retention, Export &amp; Deletion</div>` +
-      `<p>Active records stay in your account until edited, deleted, or purged. Deleted items stay in the Recycle Bin until permanently purged. Daily 7-day rolling snapshots are stored locally in your browser only — please download regular JSON/CSV backups. You may request full account deletion anytime via support.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">5</span> Third-Party Services &amp; Data Sharing</div>` +
-      `<p>We never sell customer data. Technical providers used to operate the service: <strong>Supabase</strong> (auth, subscriptions &amp; cloud DB), <strong>Cloudflare Pages</strong> (HTTPS hosting &amp; performance telemetry), <strong>Google Fonts</strong>, <strong>jsDelivr CDN</strong>, and <strong>WhatsApp</strong> (only when you initiate support or payment messages).</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">6</span> Security Roadmap &amp; Healthcare Notice</div>` +
-      `<p>No independent third-party audit or HIPAA/SOC 2 certification has been completed yet. Staff-level RBAC, 2FA, immutable audit logs, and restore-tested cloud backups are planned roadmap upgrades. Please review compliance requirements before storing regulated patient data.</p></div>` +
-      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">7</span> Direct Support &amp; Contact</div>` +
-      `<p>Questions, deletion requests, or security reports:<br /><strong>Phone / WhatsApp:</strong> +92 304 295 4627 &bull; <strong>Email:</strong> onlinemanagementsite627@gmail.com</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">1</span> What We Save</div>` +
+      `<p>We only save what is needed to run your account: your business name, phone or email for login, and the records you add.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">2</span> We Never Sell Your Data</div>` +
+      `<p>We never sell, rent, or trade your business data, patient details, customer numbers, or sales figures to advertisers or anyone else.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">3</span> How We Keep It Safe</div>` +
+      `<p>The website runs on secure HTTPS through <strong>Cloudflare Pages</strong>, and your account data is kept separate from other users on <strong>Supabase</strong> so only your login can open your records.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">4</span> Saving &amp; Deleting Your Data</div>` +
+      `<p>Your records stay in your account until you edit or delete them. Deleted items go to the Recycle Bin so you can bring them back. Automatic 7-day copies are saved only inside your browser — please download regular backup files to stay extra safe. You can ask us to delete your full account anytime.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">5</span> Other Services We Use</div>` +
+      `<p>We never sell your data. We use <strong>Supabase</strong> (login &amp; database), <strong>Cloudflare Pages</strong> (website hosting), <strong>Google Fonts</strong> (text fonts), <strong>jsDelivr</strong> (loading code files), and <strong>WhatsApp</strong> (only when you message us for help or payment).</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">6</span> Planned Safety Upgrades &amp; Medical Data</div>` +
+      `<p>We have not yet done an outside security check or special health-data certificate (like HIPAA or SOC 2). Separate staff logins, two-step login (2FA), activity history logs, and extra cloud backup checks are planned for future updates. Please check your local rules before saving sensitive medical records.</p></div>` +
+      `<div class="legal-clause"><div class="legal-clause-title"><span class="legal-num-badge">7</span> Contact Us</div>` +
+      `<p>Have a question or want your data deleted? Message or email us directly:<br /><strong>Phone / WhatsApp:</strong> +92 304 295 4627 &bull; <strong>Email:</strong> onlinemanagementsite627@gmail.com</p></div>` +
       `</div>` +
       `</div>` +
       `<div class="legal-modal-footer">` +

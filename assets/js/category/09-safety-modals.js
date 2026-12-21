@@ -89,14 +89,14 @@ const showCategorySafetyModal = () => {
   body.innerHTML = `
     <div class="safety-status-badge">
       <span class="safety-status-dot"></span>
-      <span>Supabase RLS Multi-Tenant Isolation &bull; HTTPS Delivery</span>
+      <span>Private Account Data &bull; Secure HTTPS</span>
     </div>
 
     <p style="margin-bottom:0.75rem; font-size:0.88rem; color:#475569;">
-      Account records are isolated per user via Supabase PostgreSQL Row Level Security (RLS). Rolling snapshots below are stored <strong>locally in this browser</strong> for quick recovery — please also download regular JSON backups for off-device safety.
+      Your records are kept separate from other accounts so only your login can see them. The daily copies below are saved <strong>only in this browser</strong> — download a backup file regularly to keep your data extra safe.
     </p>
 
-    <div class="safety-section-title">🔄 Browser-Local Rolling Snapshots (Last 7 Days)</div>
+    <div class="safety-section-title">🔄 Last 7 Days Browser Backup Copies</div>
     <div class="safety-snapshots-list">
       ${snapshotsHtml}
     </div>

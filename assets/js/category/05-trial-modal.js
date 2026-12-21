@@ -249,7 +249,7 @@ const showCategoryTrialModal = (viewMode = "overview") => {
               <input name="city" type="text" value="${categoryEscape(userCity !== 'Not specified' && userCity !== 'Not set' ? userCity : '')}" maxlength="50" placeholder="City" />
             </div>
             <div class="pro-form-group">
-              <label>Business / Enterprise Name</label>
+              <label>Business Name</label>
               <input name="businessName" type="text" value="${categoryEscape(rawBusiness)}" maxlength="80" placeholder="Business Name" />
             </div>
 

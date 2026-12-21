@@ -69,7 +69,7 @@
   font-size: clamp(1.02rem, 1.35vw, 1.14rem);
   line-height: 1.65;
   white-space: normal;
-  max-width: 62ch;
+  max-width: 68ch;
   width: auto;
   margin: 0 auto !important;
   text-align: center !important;
@@ -284,10 +284,10 @@ body.detail-open { overflow: hidden; }
 
 /* ---------- Owner Details ---------- */
 .owner-profile {
-  display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap;
+  display: flex; gap: 1.6rem; align-items: flex-start; flex-wrap: wrap;
   background: #ffffff; border: 1px solid rgba(255, 143, 4, 0.4);
-  border-radius: 26px;
-  padding: 2.4rem 2.2rem; margin-bottom: 1.6rem; text-align: left;
+  border-radius: 24px;
+  padding: 1.85rem 1.95rem; margin-bottom: 1.5rem; text-align: left;
   box-shadow: none;
   position: relative;
 }
@@ -319,22 +319,22 @@ body.detail-open { overflow: hidden; }
   .owner-profile-corner .btn { width: 100%; }
 }
 .owner-profile-avatar {
-  width: 104px; height: 104px; flex: 0 0 auto; border-radius: 50%;
+  width: 84px; height: 84px; flex: 0 0 auto; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   background: linear-gradient(135deg, var(--pink), var(--cyan));
-  color: #ffffff; font-size: 2.6rem; font-weight: 800;
+  color: #ffffff; font-size: 2.15rem; font-weight: 800;
   box-shadow: 0 0 0 5px #ffffff, 0 0 0 6px #dbe6f7;
   background-size: cover; background-position: center;
   border: 0; cursor: pointer; position: relative;
 }
 .owner-profile-avatar.has-photo .owner-avatar-letter { display: none; }
 .owner-profile-body { flex: 1; min-width: 260px; }
-.owner-profile-name { font-size: 1.62rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.2rem; }
+.owner-profile-name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 0.15rem; }
 .owner-profile-role {
-  font-size: 0.95rem; font-weight: 600; letter-spacing: normal; text-transform: none;
-  color: #ff6f00; margin-bottom: 0.95rem;
+  font-size: 0.9rem; font-weight: 600; letter-spacing: normal; text-transform: none;
+  color: #ff6f00; margin-bottom: 0.65rem;
 }
-.owner-profile-bio { color: var(--muted); font-size: 0.98rem; line-height: 1.75; margin-bottom: 1.25rem; width: 100%; max-width: 100%; text-align: justify; text-justify: inter-word; }
+.owner-profile-bio { color: var(--muted); font-size: 0.93rem; line-height: 1.6; margin-bottom: 0.85rem; width: 100%; max-width: 100%; text-align: left; }
 .owner-profile-skills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.3rem; }
 .owner-profile-skills span {
   background: rgba(255, 143, 4, 0.08); border: 1px solid rgba(255, 143, 4, 0.35); color: #c25e00;

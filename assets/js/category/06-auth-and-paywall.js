@@ -156,7 +156,7 @@ const showCategoryAuth = (planId = categorySelectedPlan, mode = "signup", messag
     `<div class="category-jazzcash-box" style="text-align:left;">` +
       `<span>Global Multi-Payment Channels</span>` +
       `<strong style="font-size:1.02rem; display:block; margin:0.35rem 0; line-height:1.45;">💳 Card / PayPal: Online Checkout<br>🏦 Wire: IBAN PK92MEZN0001020304050607 (SWIFT: MEZNPKKA)<br>📱 Mobile Wallet: 0304 295 4627</strong>` +
-      `<small>Beneficiary: Amna Bibi / OpenMarket SaaS. Keep your transaction receipt or reference ID.</small>` +
+      `<small>Account name: Amna Bibi / Online Management Site. Save your payment receipt or reference ID.</small>` +
     `</div>` +
     `<form id="categoryAuthForm" class="category-auth-form">` +
     (!alreadySignedIn && signup ? `<label>Full name<input name="name" type="text" autocomplete="name" required minlength="3" maxlength="80"></label>` : "") +
@@ -165,7 +165,7 @@ const showCategoryAuth = (planId = categorySelectedPlan, mode = "signup", messag
     `<label>Sender contact / mobile<input name="payerMobile" type="tel" inputmode="tel" required placeholder="Phone, email or sender identifier"></label>` +
     `<label>Transaction / reference ID<input name="paymentReference" type="text" required maxlength="100" autocomplete="off" placeholder="Card TID, wire reference or receipt #"></label>` +
     `<label class="category-subscription-ack"><input name="categoryOnly" type="checkbox" required> I understand this purchase activates ${categoryEscape(CURRENT.short)}.</label>` +
-    `<p class="category-auth-copy">After you submit your payment reference, the administrator verifies it and activates paid access for this category.</p>` +
+    `<p class="category-auth-copy">After you send your payment reference, we check it and turn on your paid access.</p>` +
     `<p class="category-auth-error" role="alert">${categoryEscape(message)}</p>` +
     `<button class="btn btn-primary" type="submit">${alreadySignedIn ? "Submit payment for verification" : signup ? "Create account & submit payment" : "Sign in & submit payment"}</button></form>` +
     (alreadySignedIn ? `<p class="category-auth-switch">Signed in as ${categoryEscape(categoryUser.user_metadata?.mobile || categoryUser.email)}. <button type="button" data-auth-signout>Use another account</button></p>` :
